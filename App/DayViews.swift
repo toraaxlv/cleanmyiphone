@@ -9,7 +9,7 @@ struct DayListContent: View {
     @State private var sortMode: DaySortMode = .biggestGB
 
     private var groups: [DayGroup] {
-        DaySorter.sort(DaySorter.groupByDay(service.items), mode: sortMode)
+        service.sortedDayGroups(mode: sortMode)
     }
 
     var body: some View {
@@ -99,12 +99,19 @@ private struct DayRow: View {
     }()
 }
 
-/// Isi satu hari. Preview besar urut dari MB terbesar, angka di kanan.
+/// Isi satu hari. Urutan bisa diganti antara waktu dan ukuran, default urutan waktu terbaru
+/// supaya rangkaian foto spam dalam satu momen tampil berurutan sesuai kejadiannya.
 struct DayDetailView: View {
     let group: DayGroup
     @ObservedObject var service: PhotoService
     let settings: ProtectionSettings
     @Binding var selectedIDs: Set<String>
+
+    @State private var sortMode: DayItemSortMode = .newest
+
+    private var sortedItems: [MediaItem] {
+        DayItemSorter.sort(group.items, mode: sortMode)
+    }
 
     private var reclaimable: [MediaItem] {
         group.reclaimableItems(protectFavorites: settings.protectFavorites,
@@ -136,18 +143,33 @@ struct DayDetailView: View {
             } header: {
                 Text(Self.dayFormatter.string(from: group.dayStart))
             } footer: {
-                Text("Ketuk foto buat pilih atau batalkan. Item bergembok tidak ikut aturan aman dan tidak bisa dipilih.")
+                Text("Ketuk foto buat pilih atau batalkan. Tahan lama buat preview besar dan putar video. Item bergembok tidak ikut aturan aman dan tidak bisa dipilih.")
             }
 
-            Section("Isi hari ini, terbesar dulu") {
-                ForEach(group.items) { item in
+            Section {
+                Picker("Urutkan isi hari", selection: $sortMode) {
+                    ForEach(DayItemSortMode.allCases) { mode in
+                        Text(mode.rawValue).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text("Urutkan")
+            } footer: {
+                Text("Terbaru dan Terlama mengurutkan dari waktu pemotretan, paling enak buat melihat puluhan foto spam dalam satu momen berurutan lalu menyisakan satu keeper. Terbesar dan Terkecil mengurutkan dari ukuran file.")
+            }
+
+            Section(sortMode.sectionTitle) {
+                ForEach(sortedItems) { item in
                     LargeItemRow(item: item,
                                  service: service,
                                  isSelected: selectedIDs.contains(item.id),
-                                 isProtected: !allowedIDs.contains(item.id))
-                        .onTapGesture {
-                            toggle(item)
-                        }
+                                 isProtected: !allowedIDs.contains(item.id),
+                                 onToggle: { toggle(item) },
+                                 previewItems: sortedItems,
+                                 isItemSelected: { selectedIDs.contains($0.id) },
+                                 isItemProtected: { !allowedIDs.contains($0.id) },
+                                 onToggleItem: { toggle($0) })
                 }
             }
         }

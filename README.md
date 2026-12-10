@@ -8,21 +8,25 @@ Think CleanMyMac, but only for your photo library, and fully on device.
 
 ## Why this exists
 
-The phone this app was built for was nearly full with Photos dominating storage, even after big unused videos had already been deleted by hand. Apple storage settings meanwhile showed Large Videos as a small leftover with nothing meaningful left to clean there.
+On a nearly full phone, iOS Settings tells you Photos is the problem but not what inside Photos is eating the space. Its clean-up suggestions focus on Large Videos, which skips the per-day breakdown most people actually need. The dominant type is different for every library, videos for some people, thousands of photos and Live Photos for others.
 
-The missing question was simple. If videos are mostly gone, what exactly is eating the storage inside Photos?
+The missing question is simple. For this specific library, what exactly is eating the storage day by day?
 
-So this app answers that question first. It totals the whole library by type and by day, then sorts your heaviest days to the top so you can see what the storage really consists of. In many real libraries the answer turns out to be thousands of photos, not the videos Apple settings suggest you chase.
+So this app answers that question first. It totals the whole library by type and by day, then sorts your heaviest days to the top so you can see what the storage really consists of. It makes no assumption about which type dominates.
 
 ## Screenshots
 
-| Home | Days |
+| Home | Triage |
 | --- | --- |
-| ![Home](Screenshots/01-home.png) | ![Days list](Screenshots/02-days.png) |
+| ![Home](Screenshots/01-home.png) | ![Triage](Screenshots/05-triage.png) |
 
-| Day detail | Review |
+| Day detail | Long-press preview |
 | --- | --- |
-| ![Day detail](Screenshots/03-day-detail.png) | ![Review](Screenshots/04-review.png) |
+| ![Day detail](Screenshots/03-day-detail.png) | ![Long-press preview](Screenshots/07-long-press-preview.png) |
+
+| Per-day explorer | Review |
+| --- | --- |
+| ![Per-day explorer](Screenshots/02-days.png) | ![Review](Screenshots/04-review.png) |
 
 | Similar |
 | --- |
@@ -32,10 +36,13 @@ Screenshots were captured in the iOS Simulator from the screenshot UI test in th
 
 ## Features
 
-- Four clear tabs, Home, Days, Similar, and Selected, plus a dedicated Safe Rules screen
+- Four clear tabs, Home, one-by-one Review, Similar, and Selected, plus a dedicated Safe Rules screen
+- Home starts from saving categories, duplicates and bursts, screenshots, largest items, and largest videos, each with its potential saving under your Safe Rules
+- One-by-one swipe triage with skip, undo, and a long-press preview pager you can swipe through to compare neighboring photos
+- Per-day browsing as an optional explorer from Home, grouping the library by day with sort by heaviest day, newest day, or most items
 - Library mapping at a glance with totals for photos, videos, and screenshots
-- Days sorted by total GB, heaviest day first, with a visual weight bar
-- Drill into any day to see items sorted from largest to smallest
+- Per-day explorer sorted by heaviest day, newest day, or most items, with a visual weight bar
+- Drill into any day and sort its contents by timestamp or by size, with the big preview and exact MB or GB on the right
 - Large preview on the left and exact MB or GB size on the right for every item
 - Honest size labels, marked as exact when iOS exposes the real file size and estimated when it does not
 - Likely duplicate groups with a keep 1 workflow, plus burst clusters with a keep 2 workflow
@@ -84,10 +91,11 @@ Once the first cable pairing works, later installs can go over WiFi.
 
 1. Open the app and let the first scan finish. A large library can take a few minutes
 2. Read the Home summary first. It shows the photo, video, and screenshot split of the whole library
-3. Start from the Days tab heaviest day at the top, or start with the Screenshot action on Home for the safest mass cleanup
-4. Use the Similar tab to keep 1 from duplicates or keep 2 from bursts and prepare the rest
-5. Inside a day, rows are sorted largest first with a big preview and the MB cost on the right. Tap rows to select or undo
-6. Review everything in the Selected tab, press Delete, confirm, then empty Recently Deleted inside the Photos app so the space actually comes back
+3. Start from the category cards on Home, Similar, Screenshots, Largest items, and Largest videos, each showing its potential saving under your Safe Rules
+4. Use the Review tab for one-by-one decisions, swipe or use the buttons, undo is always available
+5. Optionally open the per-day explorer from Home to group the library by day, and inside a day sort by timestamp or by size to find one keeper inside a burst of spam shots from a single moment
+6. Long-press any row for the big preview pager and swipe left or right to compare neighbors before you decide
+7. Review everything in the Selected tab, press Delete, confirm, then empty Recently Deleted inside the Photos app so the space actually comes back
 
 ## How sizes work
 
@@ -128,7 +136,7 @@ xcodebuild test -project PhotoCleaner.xcodeproj -scheme PhotoCleaner -destinatio
 
 ## Ringkasan bahasa Indonesia
 
-App ini memetakan library foto per hari dari yang paling boros lewat tab Hari, masuk ke satu hari isinya urut dari MB terbesar dengan preview besar dan angka di kanan, lalu kelompok duplikat dan burst di tab Mirip bisa disiapkan dengan pola simpan 1 atau simpan 2 sebelum dicek ulang di tab Terpilih dan dihapus manual. Semua proses di dalam iPhone dan tidak ada yang dikirim ke mana pun.
+App ini memulai dari kategori hemat di Beranda, duplikat mirip, screenshot, item dan video terbesar, dengan mode tinjau satu per satu pakai swipe dan tombol yang bisa diurungkan. Jelajah per hari tersedia sebagai fitur tambahan dari Beranda buat melihat rangkaian foto dalam urutan waktu aslinya. Semua pilihan dicek ulang di tab Terpilih sebelum dihapus manual. Semua proses di dalam iPhone dan tidak ada yang dikirim ke mana pun.
 
 ## License
 

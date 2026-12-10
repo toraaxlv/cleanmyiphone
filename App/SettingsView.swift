@@ -22,7 +22,7 @@ struct SettingsView: View {
                     }
                 }
                 .pickerStyle(.segmented)
-                Text("Pilih Video buat fokus video sisa, Screenshot buat jalur bersih bersih paling aman, atau Semua buat lihat semuanya.")
+                Text("Pilih Video buat fokus hanya pada video, Screenshot buat jalur bersih bersih paling aman, atau Semua buat lihat semuanya.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             } header: {

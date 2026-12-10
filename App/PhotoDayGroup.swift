@@ -52,6 +52,83 @@ struct ProtectionSettings: Equatable, Sendable {
     }
 }
 
+/// Penjumlahan resource satu asset. Resource full size yang ukurannya persis sama dengan
+/// resource utama dianggap file yang sama, selain itu keduanya memang tersimpan terpisah di disk.
+enum ResourceTotals {
+    static func combined(_ first: Int64?, _ second: Int64?) -> Int64 {
+        switch (first, second) {
+        case let (.some(a), .some(b)):
+            return a == b ? a : a + b
+        case let (.some(a), nil):
+            return a
+        case let (nil, .some(b)):
+            return b
+        case (nil, nil):
+            return 0
+        }
+    }
+
+    static func livePhoto(photo: Int64?, fullSizePhoto: Int64?, pairedVideo: Int64?, fullSizePairedVideo: Int64?) -> Int64 {
+        combined(photo, fullSizePhoto) + combined(pairedVideo, fullSizePairedVideo)
+    }
+}
+
+enum DayItemSortMode: String, CaseIterable, Identifiable {
+    case newest = "Terbaru"
+    case oldest = "Terlama"
+    case largest = "Terbesar"
+    case smallest = "Terkecil"
+
+    var id: String { rawValue }
+
+    var sectionTitle: String {
+        switch self {
+        case .newest:
+            return "Isi hari ini, terbaru dulu"
+        case .oldest:
+            return "Isi hari ini, terlama dulu"
+        case .largest:
+            return "Isi hari ini, terbesar dulu"
+        case .smallest:
+            return "Isi hari ini, terkecil dulu"
+        }
+    }
+}
+
+enum DayItemSorter {
+    static func sort(_ items: [MediaItem], mode: DayItemSortMode) -> [MediaItem] {
+        switch mode {
+        case .newest:
+            return items.sorted { $0.date > $1.date }
+        case .oldest:
+            return items.sorted { $0.date < $1.date }
+        case .largest:
+            return items.sorted { $0.byteSize > $1.byteSize }
+        case .smallest:
+            return items.sorted { $0.byteSize < $1.byteSize }
+        }
+    }
+}
+
+/// Batas indeks pager preview. Tata letak halaman ditangani TabView, helper ini hanya
+/// menjaga indeks awal dan perubahan daftar tetap di rentang yang valid.
+enum PreviewPager {
+    static func clampedIndex(_ index: Int, count: Int) -> Int {
+        guard count > 0 else { return 0 }
+        return min(max(index, 0), count - 1)
+    }
+
+    static func nextIndex(after index: Int, count: Int) -> Int? {
+        let next = index + 1
+        return next < count ? next : nil
+    }
+
+    static func previousIndex(before index: Int, count: Int) -> Int? {
+        let previous = index - 1
+        return previous >= 0 ? previous : nil
+    }
+}
+
 struct DayGroup: Identifiable {
     let dayStart: Date
     var items: [MediaItem]

@@ -110,6 +110,40 @@ struct LogicTest {
         precondition(!defaultSettings.allows(recentItem), "Item 10 hari harus ditolak default 30 hari")
         precondition(defaultSettings.allows(oldVideoItem), "Video lama bukan favorit harus lolos default")
 
-        print("Semua 9 pemeriksaan lolos.")
+        // Harapan 10: resource full size seukuran dianggap file sama, beda ukuran dijumlah
+        precondition(ResourceTotals.combined(100, 100) == 100, "Full size sama ukuran harus dedup")
+        precondition(ResourceTotals.combined(100, 80) == 180, "Full size beda ukuran harus dijumlah")
+        precondition(ResourceTotals.livePhoto(photo: 100, fullSizePhoto: 100, pairedVideo: 40, fullSizePairedVideo: 40) == 140,
+                     "Live Photo harus menjumlah video pendamping")
+
+        // Harapan 11: sorter isi hari mendukung waktu dan ukuran dua arah
+        let baseTime = Date(timeIntervalSince1970: 1_700_000_000)
+        func timedItem(_ id: String, _ hourOffset: Int, _ mb: Double) -> MediaItem {
+            MediaItem(id: id,
+                      date: baseTime.addingTimeInterval(TimeInterval(hourOffset * 3600)),
+                      byteSize: Int64(mb * 1_048_576),
+                      sizeIsExact: true,
+                      isVideo: false,
+                      isScreenshot: false,
+                      isLivePhoto: false,
+                      isFavorite: false,
+                      duration: 0,
+                      pixelWidth: 100,
+                      pixelHeight: 100)
+        }
+        let timedItems = [timedItem("early", 0, 1), timedItem("mid", 1, 9), timedItem("late", 2, 5)]
+        precondition(DayItemSorter.sort(timedItems, mode: .newest).first?.id == "late", "Terbaru harus mendahulukan timestamp paling baru")
+        precondition(DayItemSorter.sort(timedItems, mode: .oldest).first?.id == "early", "Terlama harus mendahulukan timestamp paling lama")
+        precondition(DayItemSorter.sort(timedItems, mode: .largest).first?.id == "mid", "Terbesar harus mendahulukan MB terbesar")
+        precondition(DayItemSorter.sort(timedItems, mode: .smallest).first?.id == "early", "Terkecil harus mendahulukan MB terkecil")
+
+        // Harapan 12: pager preview menjaga indeks di dalam rentang daftar
+        precondition(PreviewPager.clampedIndex(-3, count: 5) == 0, "Indeks negatif harus dijepit ke 0")
+        precondition(PreviewPager.clampedIndex(9, count: 5) == 4, "Indeks berlebih harus dijepit ke terakhir")
+        precondition(PreviewPager.nextIndex(after: 1, count: 5) == 2, "Next harus maju satu")
+        precondition(PreviewPager.nextIndex(after: 4, count: 5) == nil, "Next di akhir harus nil")
+        precondition(PreviewPager.previousIndex(before: 0, count: 5) == nil, "Previous di awal harus nil")
+
+        print("Semua 12 pemeriksaan lolos.")
     }
 }

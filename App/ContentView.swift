@@ -3,12 +3,13 @@ import UIKit
 
 private enum AppTab: Hashable {
     case home
-    case days
+    case triage
     case similar
     case review
 }
 
-/// Root aplikasi. Izin dulu dengan penjelasan langkah, sesudahnya empat tab yang terpisah jelas.
+/// Root aplikasi. Izin dulu dengan penjelasan langkah, sesudahnya tab kategori, tinjau geser,
+/// mirip, dan terpilih yang terpisah jelas. Jelajah per hari adalah ekstensi dari Beranda.
 struct ContentView: View {
     @StateObject private var service = PhotoService()
     @State private var settings = ProtectionSettings()
@@ -43,12 +44,12 @@ struct ContentView: View {
             .tag(AppTab.home)
 
             NavigationStack {
-                DayListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
+                TriageContent(service: service, settings: settings, selectedIDs: $selectedIDs)
             }
             .tabItem {
-                Label("Hari", systemImage: "calendar")
+                Label("Tinjau", systemImage: "hand.tap")
             }
-            .tag(AppTab.days)
+            .tag(AppTab.triage)
 
             NavigationStack {
                 SimilarListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
@@ -63,7 +64,7 @@ struct ContentView: View {
                            selectedIDs: $selectedIDs,
                            settings: settings,
                            onDelete: performDelete,
-                           onBrowseDays: { tab = .days })
+                           onBrowseDays: { tab = .home })
             }
             .tabItem {
                 Label("Terpilih", systemImage: "checkmark.circle.fill")
@@ -97,7 +98,7 @@ private struct PermissionWelcomeView: View {
                             .foregroundStyle(.tint)
                         Text("Bersihin Foto")
                             .font(.largeTitle.bold())
-                        Text("Lihat foto mana yang paling banyak makan storage, per hari, langsung di iPhone kamu.")
+                        Text("Lihat kategori mana yang paling banyak makan storage, langsung di iPhone kamu.")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
                             .multilineTextAlignment(.center)
@@ -107,8 +108,8 @@ private struct PermissionWelcomeView: View {
 
                     VStack(alignment: .leading, spacing: 14) {
                         welcomeStep(number: "1", title: "Izinkan akses semua foto", detail: "Dibutuhkan supaya ukuran tiap foto dan video bisa dihitung. Tanpa full access hitungannya tidak lengkap.")
-                        welcomeStep(number: "2", title: "Lihat hari paling boros", detail: "Library dikelompokkan per hari dan diurutkan dari GB terbesar.")
-                        welcomeStep(number: "3", title: "Pilih, cek, lalu hapus", detail: "Kamu yang mengetuk fotonya sendiri. Ada layar cek terakhir sebelum hapus, dan iOS selalu minta konfirmasi lagi.")
+                        welcomeStep(number: "2", title: "Pilih kategori paling boros", detail: "Duplikat mirip, screenshot, video terbesar, dan item terbesar sudah dikelompokkan dengan potensi hematnya di Beranda.")
+                        welcomeStep(number: "3", title: "Tinjau lalu tandai", detail: "Tahan lama buat preview besar. Tinjau satu per satu dari tab Tinjau, atau ketuk baris buat menandai di kategori mana pun.")
                     }
                     .padding(20)
                     .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))

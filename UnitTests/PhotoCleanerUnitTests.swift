@@ -126,6 +126,41 @@ final class PhotoCleanerUnitTests: XCTestCase {
         XCTAssertEqual(bursts[0].reclaimableKeeping(2).count, 4)
     }
 
+    func testPreviewPagerClampsIndex() {
+        XCTAssertEqual(PreviewPager.clampedIndex(-3, count: 5), 0)
+        XCTAssertEqual(PreviewPager.clampedIndex(9, count: 5), 4)
+        XCTAssertEqual(PreviewPager.nextIndex(after: 1, count: 5), 2)
+        XCTAssertNil(PreviewPager.nextIndex(after: 4, count: 5))
+        XCTAssertNil(PreviewPager.previousIndex(before: 0, count: 5))
+    }
+
+    func testDayItemSorterModes() {
+        func timedItem(_ id: String, _ hours: Int, _ mb: Double) -> MediaItem {
+            MediaItem(id: id,
+                      date: calendar.date(byAdding: .hour, value: hours, to: day(40))!,
+                      byteSize: Int64(mb * 1_048_576),
+                      sizeIsExact: true,
+                      isVideo: false,
+                      isScreenshot: false,
+                      isLivePhoto: false,
+                      isFavorite: false,
+                      duration: 0,
+                      pixelWidth: 100,
+                      pixelHeight: 100)
+        }
+        let timedItems = [timedItem("early", 0, 1), timedItem("mid", 1, 9), timedItem("late", 2, 5)]
+        XCTAssertEqual(DayItemSorter.sort(timedItems, mode: .newest).first?.id, "late")
+        XCTAssertEqual(DayItemSorter.sort(timedItems, mode: .oldest).first?.id, "early")
+        XCTAssertEqual(DayItemSorter.sort(timedItems, mode: .largest).first?.id, "mid")
+        XCTAssertEqual(DayItemSorter.sort(timedItems, mode: .smallest).first?.id, "early")
+    }
+
+    func testCombinedResourceSizesDedupeEqualFullSize() {
+        XCTAssertEqual(ResourceTotals.combined(100, 100), 100)
+        XCTAssertEqual(ResourceTotals.combined(100, 80), 180)
+        XCTAssertEqual(ResourceTotals.livePhoto(photo: 100, fullSizePhoto: 100, pairedVideo: 40, fullSizePairedVideo: 40), 140)
+    }
+
     func testDefaultProtectionSettings() {
         let settings = ProtectionSettings()
         let favoriteItem = sampleItems.first { $0.id == "b2" }!

@@ -10,36 +10,31 @@ struct HomeView: View {
     @AppStorage("hasSeenWelcome") private var hasSeenWelcome = false
 
     private var totalBytes: Int64 {
-        service.items.reduce(0) { $0 + $1.byteSize }
+        service.totals.totalBytes
     }
 
     private var photoBytes: Int64 {
-        service.items.filter { !$0.isVideo }.reduce(0) { $0 + $1.byteSize }
+        service.totals.photoBytes
     }
 
     private var videoBytes: Int64 {
-        service.items.filter(\.isVideo).reduce(0) { $0 + $1.byteSize }
+        service.totals.videoBytes
     }
 
     private var videoCount: Int {
-        service.items.filter(\.isVideo).count
+        service.totals.videoCount
     }
 
     private var photoCount: Int {
-        service.items.filter { !$0.isVideo }.count
+        service.totals.photoCount
     }
 
     private var groups: [DayGroup] {
-        DaySorter.groupByDay(service.items)
+        service.dayGroups
     }
 
     private var reclaimableBytes: Int64 {
-        groups.reduce(0) {
-            $0 + $1.reclaimableBytes(protectFavorites: settings.protectFavorites,
-                                     filter: settings.mediaFilter,
-                                     protectYoungerThan: settings.protectRecentDays,
-                                     now: Date())
-        }
+        service.reclaimableBytes(settings: settings)
     }
 
     private var biggestDay: DayGroup? {
@@ -47,11 +42,11 @@ struct HomeView: View {
     }
 
     private var duplicateGroups: [SimilarGroup] {
-        SimilarDetector.likelyDuplicates(service.items)
+        service.duplicateGroups
     }
 
     private var burstGroups: [SimilarGroup] {
-        SimilarDetector.bursts(service.items)
+        service.burstGroups
     }
 
     private var similarPotentialBytes: Int64 {
@@ -65,7 +60,19 @@ struct HomeView: View {
     }
 
     private var screenshotItems: [MediaItem] {
-        service.items.filter(\.isScreenshot)
+        service.screenshotItems
+    }
+
+    private var screenshotPotentialBytes: Int64 {
+        screenshotItems.filter { settings.allows($0) }.reduce(0) { $0 + $1.byteSize }
+    }
+
+    private var largestPotentialBytes: Int64 {
+        service.largestItems.filter { settings.allows($0) }.reduce(0) { $0 + $1.byteSize }
+    }
+
+    private var videoPotentialBytes: Int64 {
+        service.largestVideos.filter { settings.allows($0) }.reduce(0) { $0 + $1.byteSize }
     }
 
     var body: some View {
@@ -118,8 +125,8 @@ struct HomeView: View {
                 Label("Mulai dari sini", systemImage: "hand.wave.fill")
                     .font(.headline)
                 stepRow(number: "1", text: "Izin foto aktif, jadi semua hitungan terjadi langsung di iPhone kamu.")
-                stepRow(number: "2", text: "Buka Hari buat lihat hari paling boros storage di paling atas.")
-                stepRow(number: "3", text: "Ketuk foto yang mau dibersihkan. Yang bergembok artinya dilindungi aturan aman.")
+                stepRow(number: "2", text: "Mulai dari kategori di Beranda, duplikat mirip yang paling sering bisa langsung dihemat.")
+                stepRow(number: "3", text: "Tahan lama buat preview besar dan geser buat membandingkan. Ketuk buat pilih.")
                 stepRow(number: "4", text: "Cek semua pilihan di tab Terpilih, baru tekan Hapus.")
                 Button("Mengerti, mulai jelajah") {
                     hasSeenWelcome = true
@@ -177,6 +184,9 @@ struct HomeView: View {
                 Text("\(service.items.count) item tersebar di \(groups.count) hari. Angka ini menjawab yang makan storage, bukan tebakan dari ringkasan sistem.")
                     .font(.footnote)
                     .foregroundStyle(.secondary)
+                Text("Angka Bisa dibersihkan mengikuti Aturan Aman aktif untuk semua jenis file. Bukan asumsi jenis file tertentu yang sudah aman atau sudah dibersihkan.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
             }
         }
     }
@@ -225,15 +235,6 @@ struct HomeView: View {
                 .font(.title3.bold())
 
             NavigationLink {
-                DayListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
-            } label: {
-                actionCard(icon: "calendar.badge.exclamationmark",
-                           tint: .blue,
-                           title: "Hari paling boros",
-                           subtitle: biggestDay.map { "\(Self.dayFormatter.string(from: $0.dayStart)) · \(DaySorter.formatGB($0.totalBytes))" } ?? "Belum ada hari terbaca")
-            }
-
-            NavigationLink {
                 SimilarListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
             } label: {
                 actionCard(icon: "square.stack.2.viewfinder",
@@ -243,12 +244,21 @@ struct HomeView: View {
             }
 
             NavigationLink {
+                TriageContent(service: service, settings: settings, selectedIDs: $selectedIDs)
+            } label: {
+                actionCard(icon: "hand.tap",
+                           tint: .indigo,
+                           title: "Tinjau satu per satu",
+                           subtitle: "Keputusan foto demi foto, geser atau pakai tombol di bawah")
+            }
+
+            NavigationLink {
                 ScreenshotListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
             } label: {
                 actionCard(icon: "camera.viewfinder",
                            tint: .orange,
                            title: "Screenshot",
-                           subtitle: "\(screenshotItems.count) item · \(DaySorter.formatGB(screenshotItems.reduce(0) { $0 + $1.byteSize }))")
+                           subtitle: "\(screenshotItems.count) item · potensi \(DaySorter.formatGB(screenshotPotentialBytes))")
             }
 
             NavigationLink {
@@ -257,7 +267,25 @@ struct HomeView: View {
                 actionCard(icon: "arrow.up.forward.square",
                            tint: .teal,
                            title: "Item terbesar",
-                           subtitle: "Berburu satu per satu dari yang paling boros")
+                           subtitle: "50 teratas · potensi \(DaySorter.formatGB(largestPotentialBytes))")
+            }
+
+            NavigationLink {
+                LargestVideosContent(service: service, settings: settings, selectedIDs: $selectedIDs)
+            } label: {
+                actionCard(icon: "play.rectangle.fill",
+                           tint: .red,
+                           title: "Video terbesar",
+                           subtitle: "\(service.totals.videoCount) video · potensi \(DaySorter.formatGB(videoPotentialBytes))")
+            }
+
+            NavigationLink {
+                DayListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
+            } label: {
+                actionCard(icon: "calendar",
+                           tint: .blue,
+                           title: "Jelajahi per hari",
+                           subtitle: biggestDay.map { "\($0.dayStart.formatted(date: .abbreviated, time: .omitted)) · hari terboros \(DaySorter.formatGB($0.totalBytes))" } ?? "Belum ada hari terbaca")
             }
         }
     }

@@ -66,10 +66,12 @@ struct ReviewView: View {
                     LargeItemRow(item: item,
                                  service: service,
                                  isSelected: true,
-                                 isProtected: false)
-                        .onTapGesture {
-                            selectedIDs.remove(item.id)
-                        }
+                                 isProtected: false,
+                                 onToggle: { selectedIDs.remove(item.id) },
+                                 previewItems: selectedItems,
+                                 isItemSelected: { selectedIDs.contains($0.id) },
+                                 isItemProtected: { _ in false },
+                                 onToggleItem: { selectedIDs.remove($0.id) })
                 }
             }
 

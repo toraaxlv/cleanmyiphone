@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Kelompok mirip. Duplikat disiapkan simpan 1, burst disiapkan simpan 2.
 struct SimilarListContent: View {
@@ -7,11 +8,11 @@ struct SimilarListContent: View {
     @Binding var selectedIDs: Set<String>
 
     private var duplicateGroups: [SimilarGroup] {
-        SimilarDetector.likelyDuplicates(service.items)
+        service.duplicateGroups
     }
 
     private var burstGroups: [SimilarGroup] {
-        SimilarDetector.bursts(service.items)
+        service.burstGroups
     }
 
     var body: some View {
@@ -133,10 +134,12 @@ struct SimilarDetailView: View {
                     LargeItemRow(item: item,
                                  service: service,
                                  isSelected: selectedIDs.contains(item.id),
-                                 isProtected: !settings.allows(item))
-                        .onTapGesture {
-                            toggle(item)
-                        }
+                                 isProtected: !settings.allows(item),
+                                 onToggle: { toggle(item) },
+                                 previewItems: orderedItems,
+                                 isItemSelected: { selectedIDs.contains($0.id) },
+                                 isItemProtected: { !settings.allows($0) },
+                                 onToggleItem: { toggle($0) })
                 }
             }
         }
@@ -161,7 +164,7 @@ struct LargestListContent: View {
     @Binding var selectedIDs: Set<String>
 
     private var largestItems: [MediaItem] {
-        Array(service.items.sorted { $0.byteSize > $1.byteSize }.prefix(50))
+        service.largestItems
     }
 
     var body: some View {
@@ -171,10 +174,12 @@ struct LargestListContent: View {
                     LargeItemRow(item: item,
                                  service: service,
                                  isSelected: selectedIDs.contains(item.id),
-                                 isProtected: !settings.allows(item))
-                        .onTapGesture {
-                            toggle(item)
-                        }
+                                 isProtected: !settings.allows(item),
+                                 onToggle: { toggle(item) },
+                                 previewItems: largestItems,
+                                 isItemSelected: { selectedIDs.contains($0.id) },
+                                 isItemProtected: { !settings.allows($0) },
+                                 onToggleItem: { toggle($0) })
                 }
             } footer: {
                 Text("Menampilkan 50 item terbesar. Ketuk baris buat pilih atau batalkan.")
@@ -201,7 +206,7 @@ struct ScreenshotListContent: View {
     @Binding var selectedIDs: Set<String>
 
     private var screenshotItems: [MediaItem] {
-        service.items.filter(\.isScreenshot).sorted { $0.byteSize > $1.byteSize }
+        service.screenshotItems
     }
 
     private var allowedItems: [MediaItem] {
@@ -235,10 +240,12 @@ struct ScreenshotListContent: View {
                     LargeItemRow(item: item,
                                  service: service,
                                  isSelected: selectedIDs.contains(item.id),
-                                 isProtected: !settings.allows(item))
-                        .onTapGesture {
-                            toggle(item)
-                        }
+                                 isProtected: !settings.allows(item),
+                                 onToggle: { toggle(item) },
+                                 previewItems: screenshotItems,
+                                 isItemSelected: { selectedIDs.contains($0.id) },
+                                 isItemProtected: { !settings.allows($0) },
+                                 onToggleItem: { toggle($0) })
                 }
             }
         }
@@ -253,5 +260,282 @@ struct ScreenshotListContent: View {
         } else {
             selectedIDs.insert(item.id)
         }
+    }
+}
+
+/// Daftar video terbesar se-library, jalur cepat buat video yang mendominasi storage.
+struct LargestVideosContent: View {
+    @ObservedObject var service: PhotoService
+    let settings: ProtectionSettings
+    @Binding var selectedIDs: Set<String>
+
+    private var videos: [MediaItem] {
+        Array(service.largestVideos.prefix(50))
+    }
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(videos) { item in
+                    LargeItemRow(item: item,
+                                 service: service,
+                                 isSelected: selectedIDs.contains(item.id),
+                                 isProtected: !settings.allows(item),
+                                 onToggle: { toggle(item) },
+                                 previewItems: videos,
+                                 isItemSelected: { selectedIDs.contains($0.id) },
+                                 isItemProtected: { !settings.allows($0) },
+                                 onToggleItem: { toggle($0) })
+                }
+            } footer: {
+                Text("Menampilkan 50 video terbesar. Ketuk baris buat pilih atau batalkan, tahan lama buat preview dan putar video.")
+            }
+        }
+        .navigationTitle("Video Terbesar")
+        .navigationBarTitleDisplayMode(.inline)
+    }
+
+    private func toggle(_ item: MediaItem) {
+        guard settings.allows(item) else { return }
+        if selectedIDs.contains(item.id) {
+            selectedIDs.remove(item.id)
+        } else {
+            selectedIDs.insert(item.id)
+        }
+    }
+}
+
+private enum TriageSortMode: String, CaseIterable, Identifiable {
+    case largest = "Terbesar"
+    case newest = "Terbaru"
+    case oldest = "Terlama"
+
+    var id: String { rawValue }
+}
+
+/// Mode tinjau satu per satu ala app swipe di App Store. Geser kiri atau tombol
+/// Tandai hapus buat menyiapkan item, geser kanan atau Lewati buat menyimpan tanpa menandai,
+/// tahan lama atau tombol Preview buat membuka pager pembanding. Urungkan selalu tersedia.
+struct TriageContent: View {
+    @ObservedObject var service: PhotoService
+    let settings: ProtectionSettings
+    @Binding var selectedIDs: Set<String>
+
+    @State private var sortMode: TriageSortMode = .largest
+    @State private var reviewedIDs: Set<String> = []
+    @State private var history: [(id: String, wasDelete: Bool)] = []
+    @State private var image: UIImage?
+    @State private var showPreview = false
+
+    private var queueItems: [MediaItem] {
+        let allowed = service.items.filter {
+            settings.allows($0) && !selectedIDs.contains($0.id) && !reviewedIDs.contains($0.id)
+        }
+        switch sortMode {
+        case .largest:
+            return allowed.sorted { $0.byteSize > $1.byteSize }
+        case .newest:
+            return allowed.sorted { $0.date > $1.date }
+        case .oldest:
+            return allowed.sorted { $0.date < $1.date }
+        }
+    }
+
+    private var currentItem: MediaItem? {
+        queueItems.first
+    }
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Picker("Urutan tinjau", selection: $sortMode) {
+                    ForEach(TriageSortMode.allCases) { mode in
+                        Text(mode.rawValue).tag(mode)
+                    }
+                }
+                .pickerStyle(.segmented)
+
+                if service.isLoading && service.items.isEmpty {
+                    HStack(spacing: 12) {
+                        ProgressView()
+                        Text("Membaca library...")
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                } else if let item = currentItem {
+                    triageCard(item)
+                    metadataBlock(item)
+                    actionButtons(item)
+                    Text("\(history.count) ditinjau · \(queueItems.count) tersisa · \(selectedIDs.count) terpilih")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    Text("Geser kiri buat tandai hapus, geser kanan buat lewati. Tahan lama buat preview besar yang bisa digeser.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                } else {
+                    ContentUnavailableView("Semua sudah ditinjau",
+                                           systemImage: "checkmark.circle",
+                                           description: Text("Tidak ada item tersisa di urutan ini. Buka tab Terpilih buat cek semua yang sudah ditandai sebelum hapus."))
+                    if !history.isEmpty {
+                        Button {
+                            undoLast()
+                        } label: {
+                            Label("Urungkan tinjauan terakhir", systemImage: "arrow.uturn.backward")
+                        }
+                        .buttonStyle(.bordered)
+                    }
+                }
+            }
+            .padding(16)
+        }
+        .background(Color(.systemGroupedBackground))
+        .navigationTitle("Tinjau")
+        .navigationBarTitleDisplayMode(.inline)
+        .sheet(isPresented: $showPreview) {
+            if let first = currentItem {
+                MediaPreviewView(items: queueItems,
+                                 startIndex: queueItems.firstIndex(where: { $0.id == first.id }) ?? 0,
+                                 service: service,
+                                 isSelected: { selectedIDs.contains($0.id) },
+                                 isProtected: { !settings.allows($0) },
+                                 onToggle: { markDelete($0) })
+                    .presentationDetents([.large])
+                    .presentationDragIndicator(.visible)
+            }
+        }
+    }
+
+    private func triageCard(_ item: MediaItem) -> some View {
+        Group {
+            if let image {
+                Image(uiImage: image).resizable().scaledToFill()
+            } else {
+                Rectangle()
+                    .fill(Color.secondary.opacity(0.15))
+                    .overlay(ProgressView())
+            }
+        }
+        .frame(maxWidth: .infinity)
+        .frame(height: 380)
+        .clipped()
+        .clipShape(RoundedRectangle(cornerRadius: 16))
+        .overlay(alignment: .bottomLeading) {
+            if item.isVideo {
+                Label(item.durationString, systemImage: "play.fill")
+                    .font(.caption.bold())
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(.black.opacity(0.55), in: Capsule())
+                    .foregroundStyle(.white)
+                    .padding(10)
+            }
+        }
+        .task(id: item.id) {
+            image = await service.previewImage(for: item.id)
+        }
+        .onLongPressGesture(minimumDuration: 0.45) {
+            showPreview = true
+        }
+        .gesture(
+            DragGesture(minimumDistance: 30)
+                .onEnded { value in
+                    if value.translation.width < -70 {
+                        markDelete(item)
+                    } else if value.translation.width > 70 {
+                        skip(item)
+                    }
+                }
+        )
+        .accessibilityLabel("Item tinjauan, geser kiri buat tandai hapus, geser kanan buat lewati")
+    }
+
+    private func metadataBlock(_ item: MediaItem) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(item.date.formatted(date: .abbreviated, time: .shortened))
+                .font(.headline)
+            Text("\(item.pixelWidth) × \(item.pixelHeight) piksel")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            Text("\(item.isVideo ? "Video" : "Foto")\(item.isScreenshot ? " · Screenshot" : "")\(item.isLivePhoto ? " · Live Photo" : "")\(item.isFavorite ? " · Favorit" : "") · \(DaySorter.formatMB(item.byteSize)) (\(item.sizeIsExact ? "ukuran asli" : "estimasi"))")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+        }
+    }
+
+    private func actionButtons(_ item: MediaItem) -> some View {
+        HStack(spacing: 10) {
+            Button {
+                undoLast()
+            } label: {
+                VStack(spacing: 4) {
+                    Image(systemName: "arrow.uturn.backward")
+                    Text("Urungkan").font(.caption)
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .disabled(history.isEmpty)
+
+            Button {
+                skip(item)
+            } label: {
+                VStack(spacing: 4) {
+                    Image(systemName: "forward.end.fill")
+                    Text("Lewati").font(.caption)
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+
+            Button {
+                showPreview = true
+            } label: {
+                VStack(spacing: 4) {
+                    Image(systemName: "eye.fill")
+                    Text("Preview").font(.caption)
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+
+            Button {
+                markDelete(item)
+            } label: {
+                VStack(spacing: 4) {
+                    Image(systemName: "trash.fill")
+                    Text("Tandai hapus").font(.caption)
+                }
+                .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(.red)
+        }
+    }
+
+    private func markDelete(_ item: MediaItem) {
+        guard settings.allows(item), !reviewedIDs.contains(item.id) else { return }
+        selectedIDs.insert(item.id)
+        reviewedIDs.insert(item.id)
+        history.append((id: item.id, wasDelete: true))
+    }
+
+    private func skip(_ item: MediaItem) {
+        guard !reviewedIDs.contains(item.id) else { return }
+        reviewedIDs.insert(item.id)
+        history.append((id: item.id, wasDelete: false))
+    }
+
+    private func undoLast() {
+        guard let last = history.popLast() else { return }
+        reviewedIDs.remove(last.id)
+        if last.wasDelete {
+            selectedIDs.remove(last.id)
+        }
+    }
+}
+
+private extension MediaItem {
+    var durationString: String {
+        let total = Int(duration.rounded())
+        return "\(total / 60):\(String(format: "%02d", total % 60))"
     }
 }

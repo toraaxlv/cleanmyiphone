@@ -49,6 +49,20 @@ final class PhotoCleanerUITests: XCTestCase {
         return current
     }
 
+    /// Scrolls the whole screen until an element becomes hittable. For elements far below
+    /// the fold whose own frame is empty until they scroll into view.
+    private func hittableByScrolling(_ text: String, maxAttempts: Int = 20) -> XCUIElement {
+        var current = elementContaining(text, in: app)
+        _ = current.waitForExistence(timeout: 10)
+        var attempts = 0
+        while (!current.exists || !current.isHittable) && attempts < maxAttempts {
+            app.swipeUp()
+            attempts += 1
+            current = elementContaining(text, in: app)
+        }
+        return current
+    }
+
     private func tapAnyLabel(_ labels: [String], in targetApp: XCUIApplication, timeout: TimeInterval = 15) -> Bool {
         for label in labels {
             let candidate = element(label: label, in: targetApp)
@@ -91,30 +105,29 @@ final class PhotoCleanerUITests: XCTestCase {
         XCTAssertTrue(protectionCard.isHittable, "Protection card not hittable on Beranda")
         protectionCard.tap()
 
-        var recentPickerValue = element(label: "30 hari terakhir", in: app)
-        _ = recentPickerValue.waitForExistence(timeout: 10)
-        var pickerAttempts = 0
-        while (!recentPickerValue.exists || !recentPickerValue.isHittable) && pickerAttempts < 15 {
-            if recentPickerValue.exists {
-                recentPickerValue.swipeUp()
-            } else {
-                app.swipeUp()
+        // The 30 day protection may already be off from a previous run in this simulator.
+        if !element(label: "Tidak ada", in: app).exists {
+            let recentPickerValue = hittableByScrolling("hari terakhir")
+            XCTAssertTrue(recentPickerValue.isHittable, "Recent protection picker not hittable")
+            var pickedTidakAda = false
+            for _ in 0..<3 {
+                recentPickerValue.tap()
+                if tapAnyLabel(["Tidak ada"], in: app, timeout: 6) {
+                    pickedTidakAda = true
+                    break
+                }
             }
-            pickerAttempts += 1
-            recentPickerValue = element(label: "30 hari terakhir", in: app)
+            XCTAssertTrue(pickedTidakAda, "Option Tidak ada not found")
         }
-        XCTAssertTrue(recentPickerValue.isHittable, "Recent protection picker not hittable")
-        recentPickerValue.tap()
-        XCTAssertTrue(tapAnyLabel(["Tidak ada"], in: app, timeout: 10), "Option Tidak ada not found")
 
-        // Back to Beranda, then into the Hari tab.
+        // Back to Beranda, then open the per-day explorer card.
         let backButton = app.navigationBars.buttons.firstMatch
         XCTAssertTrue(backButton.waitForExistence(timeout: 10), "Back button not found in settings")
         backButton.tap()
 
-        let daysTab = app.tabBars.buttons["Hari"].firstMatch
-        XCTAssertTrue(daysTab.waitForExistence(timeout: 10), "Hari tab not found")
-        daysTab.tap()
+        let browseDaysCard = hittableByScrolling("Jelajahi per hari")
+        XCTAssertTrue(browseDaysCard.isHittable, "Jelajahi per hari card not hittable")
+        browseDaysCard.tap()
 
         // Open the first day row and select its first item.
         let firstDayRow = hittableElementContaining("bisa dibersihkan")
@@ -132,9 +145,15 @@ final class PhotoCleanerUITests: XCTestCase {
 
         var reviewSummary = elementContaining("Cek sebelum hapus", in: app)
         if !reviewSummary.waitForExistence(timeout: 5) {
-            // Fallback to the day quick select button, then come back to review.
-            let daysTabAgain = app.tabBars.buttons["Hari"].firstMatch
-            daysTabAgain.tap()
+            // Fallback: back through Beranda into the first day, quick select there, then review.
+            let homeTab = app.tabBars.buttons["Beranda"].firstMatch
+            homeTab.tap()
+            let browseCard = hittableByScrolling("Jelajahi per hari")
+            XCTAssertTrue(browseCard.isHittable, "Jelajahi per hari card not hittable in fallback")
+            browseCard.tap()
+            let fallbackDayRow = hittableElementContaining("bisa dibersihkan")
+            XCTAssertTrue(fallbackDayRow.isHittable, "First day row not hittable in fallback")
+            fallbackDayRow.tap()
             let quickSelect = hittableElementContaining("Pilih semua yang aman di hari ini")
             XCTAssertTrue(quickSelect.isHittable, "Quick select button not hittable in day detail")
             quickSelect.tap()
@@ -193,9 +212,9 @@ final class PhotoCleanerUITests: XCTestCase {
             dismissWelcome.tap()
         }
 
-        let daysTab = app.tabBars.buttons["Hari"].firstMatch
-        if daysTab.waitForExistence(timeout: 10) {
-            daysTab.tap()
+        let browseDaysCard = hittableByScrolling("Jelajahi per hari")
+        if browseDaysCard.isHittable {
+            browseDaysCard.tap()
             _ = elementContaining("Paling boros", in: app).waitForExistence(timeout: 10)
             attachScreenshot("02-days")
 
@@ -203,10 +222,15 @@ final class PhotoCleanerUITests: XCTestCase {
             if firstDayRow.isHittable {
                 firstDayRow.tap()
                 _ = elementContaining("piksel", in: app).waitForExistence(timeout: 10)
+                Thread.sleep(forTimeInterval: 5)
                 attachScreenshot("03-day-detail")
                 let backButton = app.navigationBars.buttons.firstMatch
                 if backButton.waitForExistence(timeout: 5) {
                     backButton.tap()
+                }
+                let backToHome = app.navigationBars.buttons.firstMatch
+                if backToHome.waitForExistence(timeout: 5) {
+                    backToHome.tap()
                 }
             }
         }
@@ -218,19 +242,12 @@ final class PhotoCleanerUITests: XCTestCase {
             attachScreenshot("04-review")
         }
 
-        let homeTab = app.tabBars.buttons["Beranda"].firstMatch
-        if homeTab.waitForExistence(timeout: 10) {
-            homeTab.tap()
-            let protectionCard = hittableElementContaining("Aturan Aman aktif")
-            if protectionCard.isHittable {
-                protectionCard.tap()
-                _ = elementContaining("Rentang waktu aman", in: app).waitForExistence(timeout: 10)
-                attachScreenshot("05-settings")
-                let backButton = app.navigationBars.buttons.firstMatch
-                if backButton.waitForExistence(timeout: 5) {
-                    backButton.tap()
-                }
-            }
+        let triageTab = app.tabBars.buttons["Tinjau"].firstMatch
+        if triageTab.waitForExistence(timeout: 10) {
+            triageTab.tap()
+            _ = elementContaining("Tandai hapus", in: app).waitForExistence(timeout: 10)
+            _ = app.images.firstMatch.waitForExistence(timeout: 20)
+            attachScreenshot("05-triage")
         }
 
         let similarTab = app.tabBars.buttons["Mirip"].firstMatch
@@ -238,5 +255,83 @@ final class PhotoCleanerUITests: XCTestCase {
             similarTab.tap()
             attachScreenshot("06-similar")
         }
+    }
+
+    /// Day detail must support timestamp and size sorting, and long press must open the big preview.
+    func testDayDetailSortAndLongPressPreview() throws {
+        app.launch()
+
+        let allowButton = element(label: "Izinkan Akses Foto", in: app)
+        if allowButton.waitForExistence(timeout: 8) {
+            allowButton.tap()
+            _ = tapAnyLabel(
+                ["Allow Access to All Photos", "Allow All Photos", "Allow Full Access"],
+                in: springboard,
+                timeout: 15
+            )
+        }
+
+        let browseDaysCard = hittableByScrolling("Jelajahi per hari")
+        XCTAssertTrue(browseDaysCard.isHittable, "Jelajahi per hari card not hittable")
+        browseDaysCard.tap()
+
+        let firstDayRow = hittableElementContaining("bisa dibersihkan")
+        XCTAssertTrue(firstDayRow.isHittable, "First day row not hittable")
+        firstDayRow.tap()
+
+        let firstRow = hittableElementContaining("piksel")
+        XCTAssertTrue(firstRow.isHittable, "First item row not hittable in day detail")
+        firstRow.press(forDuration: 0.9)
+
+        let closeButton = app.buttons["Tutup"].firstMatch
+        XCTAssertTrue(closeButton.waitForExistence(timeout: 10), "Long press preview did not open")
+        attachScreenshot("07-long-press-preview")
+
+        app.swipeLeft()
+        XCTAssertTrue(closeButton.waitForExistence(timeout: 5), "Preview pager closed after swipe left")
+        app.swipeRight()
+        XCTAssertTrue(closeButton.waitForExistence(timeout: 5), "Preview pager closed after swipe right")
+
+        closeButton.tap()
+
+        XCTAssertTrue(
+            elementContaining("piksel", in: app).waitForExistence(timeout: 10),
+            "Day detail did not remain after closing preview"
+        )
+
+        XCTAssertTrue(
+            tapAnyLabel(["Terlama"], in: app, timeout: 10),
+            "Sort option Terlama not found in day detail"
+        )
+        XCTAssertTrue(
+            elementContaining("piksel", in: app).waitForExistence(timeout: 10),
+            "Day detail rows missing after sorting Terlama"
+        )
+
+        XCTAssertTrue(
+            tapAnyLabel(["Terbesar"], in: app, timeout: 10),
+            "Sort option Terbesar not found in day detail"
+        )
+        XCTAssertTrue(
+            elementContaining("piksel", in: app).waitForExistence(timeout: 10),
+            "Day detail rows missing after sorting Terbesar"
+        )
+
+        // Triage tab must let the user mark the current item and see it land in review.
+        let triageTab = app.tabBars.buttons["Tinjau"].firstMatch
+        XCTAssertTrue(triageTab.waitForExistence(timeout: 10), "Tinjau tab not found")
+        triageTab.tap()
+
+        let markDeleteButton = app.buttons["Tandai hapus"].firstMatch
+        XCTAssertTrue(markDeleteButton.waitForExistence(timeout: 15), "Triage mark delete button not found")
+        markDeleteButton.tap()
+
+        let reviewTabAfterTriage = app.tabBars.buttons["Terpilih"].firstMatch
+        XCTAssertTrue(reviewTabAfterTriage.waitForExistence(timeout: 10), "Terpilih tab not found after triage")
+        reviewTabAfterTriage.tap()
+        XCTAssertTrue(
+            elementContaining("Cek sebelum hapus", in: app).waitForExistence(timeout: 10),
+            "Triage selection did not reach review"
+        )
     }
 }
