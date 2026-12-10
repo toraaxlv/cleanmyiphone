@@ -1,0 +1,523 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		1446C7879C0B99E6AEF79DA7 /* PhotoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2458452975AA5B1924FF362B /* PhotoService.swift */; };
+		1DC6B3FD38FA0446BB743D2C /* SimilarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A8672D00BBB359959E61D3 /* SimilarViews.swift */; };
+		217FDCF9AE3A0C0DFA6C8C59 /* PhotoDayGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC9C8560449ABA1EB0B9F40 /* PhotoDayGroup.swift */; };
+		648FCE88857FA74A14B97D76 /* DayViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF660209D859B8FB062B7272 /* DayViews.swift */; };
+		AB6DBF69993D9994A6E98C51 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8BB5E3EBE6C6F86E3E632A5 /* ContentView.swift */; };
+		B16562DE9F4D102F5543FA14 /* PhotoCleanerApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A6879D0E8EEDA0C80117A5 /* PhotoCleanerApp.swift */; };
+		C239EDB292D8C76CA85E300C /* ItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6429541B9DE976A7C0E76872 /* ItemRow.swift */; };
+		C6F8CFC1116B07032FD61862 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A69EE5E975EAF619B7258C0 /* HomeView.swift */; };
+		D1CA7AEDFC0431334D822973 /* ReviewView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B90DC5A68461011AD5BF64E /* ReviewView.swift */; };
+		DCA61D3C3B503F439895BBAE /* PhotoCleanerUnitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 264365036086F3B0FDFABE57 /* PhotoCleanerUnitTests.swift */; };
+		DE0027D0FCF39901451AECE9 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF35EE48B8DEC23E514F42F4 /* SettingsView.swift */; };
+		E04B93781D11512779660728 /* PhotoCleanerUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F31D62154A597BD662D45A6D /* PhotoCleanerUITests.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1BBF0C7336041D9C475FAC06 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BAADF0CE04725929DE2FAAC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13933E16DFDCB5A8F4C761DB;
+			remoteInfo = PhotoCleaner;
+		};
+		BAFBA855423089A0088B48BE /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 5BAADF0CE04725929DE2FAAC /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 13933E16DFDCB5A8F4C761DB;
+			remoteInfo = PhotoCleaner;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		14204E181C6B6BC8168F0EE4 /* PhotoCleanerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhotoCleanerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		2458452975AA5B1924FF362B /* PhotoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoService.swift; sourceTree = "<group>"; };
+		264365036086F3B0FDFABE57 /* PhotoCleanerUnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCleanerUnitTests.swift; sourceTree = "<group>"; };
+		492F1B172D6392170B3BD6FF /* PhotoCleaner.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PhotoCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		57C420FDBC11590D8C633E98 /* PhotoCleanerUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhotoCleanerUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		5A69EE5E975EAF619B7258C0 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		5B90DC5A68461011AD5BF64E /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		6429541B9DE976A7C0E76872 /* ItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRow.swift; sourceTree = "<group>"; };
+		E9A6879D0E8EEDA0C80117A5 /* PhotoCleanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCleanerApp.swift; sourceTree = "<group>"; };
+		E9A8672D00BBB359959E61D3 /* SimilarViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimilarViews.swift; sourceTree = "<group>"; };
+		EF660209D859B8FB062B7272 /* DayViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayViews.swift; sourceTree = "<group>"; };
+		F31D62154A597BD662D45A6D /* PhotoCleanerUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCleanerUITests.swift; sourceTree = "<group>"; };
+		F8BB5E3EBE6C6F86E3E632A5 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		FBC9C8560449ABA1EB0B9F40 /* PhotoDayGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoDayGroup.swift; sourceTree = "<group>"; };
+		FF35EE48B8DEC23E514F42F4 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		20A795E43D65B8A8C2CD5EEF = {
+			isa = PBXGroup;
+			children = (
+				749B9BBF2E81DC91E2FFACAF /* App */,
+				CC8BDE233B158BDC41666497 /* UITests */,
+				E30DC21B608607A4F038517C /* UnitTests */,
+				718A4C893A457C80E95D0EE9 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		718A4C893A457C80E95D0EE9 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				492F1B172D6392170B3BD6FF /* PhotoCleaner.app */,
+				14204E181C6B6BC8168F0EE4 /* PhotoCleanerUITests.xctest */,
+				57C420FDBC11590D8C633E98 /* PhotoCleanerUnitTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		749B9BBF2E81DC91E2FFACAF /* App */ = {
+			isa = PBXGroup;
+			children = (
+				F8BB5E3EBE6C6F86E3E632A5 /* ContentView.swift */,
+				EF660209D859B8FB062B7272 /* DayViews.swift */,
+				5A69EE5E975EAF619B7258C0 /* HomeView.swift */,
+				6429541B9DE976A7C0E76872 /* ItemRow.swift */,
+				E9A6879D0E8EEDA0C80117A5 /* PhotoCleanerApp.swift */,
+				FBC9C8560449ABA1EB0B9F40 /* PhotoDayGroup.swift */,
+				2458452975AA5B1924FF362B /* PhotoService.swift */,
+				5B90DC5A68461011AD5BF64E /* ReviewView.swift */,
+				FF35EE48B8DEC23E514F42F4 /* SettingsView.swift */,
+				E9A8672D00BBB359959E61D3 /* SimilarViews.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		CC8BDE233B158BDC41666497 /* UITests */ = {
+			isa = PBXGroup;
+			children = (
+				F31D62154A597BD662D45A6D /* PhotoCleanerUITests.swift */,
+			);
+			path = UITests;
+			sourceTree = "<group>";
+		};
+		E30DC21B608607A4F038517C /* UnitTests */ = {
+			isa = PBXGroup;
+			children = (
+				264365036086F3B0FDFABE57 /* PhotoCleanerUnitTests.swift */,
+			);
+			path = UnitTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		13933E16DFDCB5A8F4C761DB /* PhotoCleaner */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A9541318FE0C509F393D91E2 /* Build configuration list for PBXNativeTarget "PhotoCleaner" */;
+			buildPhases = (
+				EA6B22D7EBDCBECF5DCC0B2B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = PhotoCleaner;
+			packageProductDependencies = (
+			);
+			productName = PhotoCleaner;
+			productReference = 492F1B172D6392170B3BD6FF /* PhotoCleaner.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F277DB6763EDD45DCE2444B5 /* PhotoCleanerUnitTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = D1A757E7DFBACC9914B6A6EC /* Build configuration list for PBXNativeTarget "PhotoCleanerUnitTests" */;
+			buildPhases = (
+				79BBE0ABCA89FA508AE9FFCA /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DC1C6797C99E10DAAD24FAE6 /* PBXTargetDependency */,
+			);
+			name = PhotoCleanerUnitTests;
+			packageProductDependencies = (
+			);
+			productName = PhotoCleanerUnitTests;
+			productReference = 57C420FDBC11590D8C633E98 /* PhotoCleanerUnitTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		FA5D37D96D11C38136417262 /* PhotoCleanerUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 6C91997BD0CDC1675F4B4465 /* Build configuration list for PBXNativeTarget "PhotoCleanerUITests" */;
+			buildPhases = (
+				64FC49F166C828CC9489133D /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A9C5F45D2384C5D4BCA1E335 /* PBXTargetDependency */,
+			);
+			name = PhotoCleanerUITests;
+			packageProductDependencies = (
+			);
+			productName = PhotoCleanerUITests;
+			productReference = 14204E181C6B6BC8168F0EE4 /* PhotoCleanerUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		5BAADF0CE04725929DE2FAAC /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					FA5D37D96D11C38136417262 = {
+						TestTargetID = 13933E16DFDCB5A8F4C761DB;
+					};
+				};
+			};
+			buildConfigurationList = 34A43265EEDF1282B8A97AA0 /* Build configuration list for PBXProject "PhotoCleaner" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 20A795E43D65B8A8C2CD5EEF;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 718A4C893A457C80E95D0EE9 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				13933E16DFDCB5A8F4C761DB /* PhotoCleaner */,
+				F277DB6763EDD45DCE2444B5 /* PhotoCleanerUnitTests */,
+				FA5D37D96D11C38136417262 /* PhotoCleanerUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXSourcesBuildPhase section */
+		64FC49F166C828CC9489133D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E04B93781D11512779660728 /* PhotoCleanerUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		79BBE0ABCA89FA508AE9FFCA /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCA61D3C3B503F439895BBAE /* PhotoCleanerUnitTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EA6B22D7EBDCBECF5DCC0B2B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				AB6DBF69993D9994A6E98C51 /* ContentView.swift in Sources */,
+				648FCE88857FA74A14B97D76 /* DayViews.swift in Sources */,
+				C6F8CFC1116B07032FD61862 /* HomeView.swift in Sources */,
+				C239EDB292D8C76CA85E300C /* ItemRow.swift in Sources */,
+				B16562DE9F4D102F5543FA14 /* PhotoCleanerApp.swift in Sources */,
+				217FDCF9AE3A0C0DFA6C8C59 /* PhotoDayGroup.swift in Sources */,
+				1446C7879C0B99E6AEF79DA7 /* PhotoService.swift in Sources */,
+				D1CA7AEDFC0431334D822973 /* ReviewView.swift in Sources */,
+				DE0027D0FCF39901451AECE9 /* SettingsView.swift in Sources */,
+				1DC6B3FD38FA0446BB743D2C /* SimilarViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A9C5F45D2384C5D4BCA1E335 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 13933E16DFDCB5A8F4C761DB /* PhotoCleaner */;
+			targetProxy = BAFBA855423089A0088B48BE /* PBXContainerItemProxy */;
+		};
+		DC1C6797C99E10DAAD24FAE6 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 13933E16DFDCB5A8F4C761DB /* PhotoCleaner */;
+			targetProxy = 1BBF0C7336041D9C475FAC06 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		06D8EC806C6B2CC17D286181 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "CleanMyiPhone reads photo dates and sizes on this iPhone to group photos by day and help you free space. Nothing leaves your iPhone.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleanmyiphone.photocleaner;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		15AF4CFB4B29A4B4F4A0E549 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_NSPhotoLibraryUsageDescription = "CleanMyiPhone reads photo dates and sizes on this iPhone to group photos by day and help you free space. Nothing leaves your iPhone.";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleanmyiphone.photocleaner;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		178E9710414AC11D6C2FFBA9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleanmyiphone.photocleaner.unittests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhotoCleaner.app/PhotoCleaner";
+			};
+			name = Release;
+		};
+		318539C1A86BF3A83D6E52CD /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleanmyiphone.photocleaner.unittests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PhotoCleaner.app/PhotoCleaner";
+			};
+			name = Debug;
+		};
+		9C35F2C1B04384D957D5C309 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleanmyiphone.photocleaner.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PhotoCleaner;
+			};
+			name = Debug;
+		};
+		9E4918CC550F290BC1F7769F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		D3EE4AF16AFE7D33FE5A9BE4 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		DE7E9DF1B44A10A8BF242FFA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.cleanmyiphone.photocleaner.uitests;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.9;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = PhotoCleaner;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		34A43265EEDF1282B8A97AA0 /* Build configuration list for PBXProject "PhotoCleaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9E4918CC550F290BC1F7769F /* Debug */,
+				D3EE4AF16AFE7D33FE5A9BE4 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		6C91997BD0CDC1675F4B4465 /* Build configuration list for PBXNativeTarget "PhotoCleanerUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				9C35F2C1B04384D957D5C309 /* Debug */,
+				DE7E9DF1B44A10A8BF242FFA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A9541318FE0C509F393D91E2 /* Build configuration list for PBXNativeTarget "PhotoCleaner" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				06D8EC806C6B2CC17D286181 /* Debug */,
+				15AF4CFB4B29A4B4F4A0E549 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		D1A757E7DFBACC9914B6A6EC /* Build configuration list for PBXNativeTarget "PhotoCleanerUnitTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				318539C1A86BF3A83D6E52CD /* Debug */,
+				178E9710414AC11D6C2FFBA9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 5BAADF0CE04725929DE2FAAC /* Project object */;
+}

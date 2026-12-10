@@ -1,0 +1,177 @@
+import SwiftUI
+import UIKit
+
+private enum AppTab: Hashable {
+    case home
+    case days
+    case similar
+    case review
+}
+
+/// Root aplikasi. Izin dulu dengan penjelasan langkah, sesudahnya empat tab yang terpisah jelas.
+struct ContentView: View {
+    @StateObject private var service = PhotoService()
+    @State private var settings = ProtectionSettings()
+    @State private var selectedIDs: Set<String> = []
+    @State private var tab: AppTab = .home
+
+    var body: some View {
+        Group {
+            if service.authState == .authorized || service.authState == .limited {
+                mainTabs
+            } else {
+                PermissionWelcomeView(service: service)
+            }
+        }
+        .onChange(of: service.items) { _, newItems in
+            let validIDs = Set(newItems.map(\.id))
+            selectedIDs.formIntersection(validIDs)
+        }
+    }
+
+    private var mainTabs: some View {
+        TabView(selection: $tab) {
+            NavigationStack {
+                HomeView(service: service,
+                         settings: $settings,
+                         selectedIDs: $selectedIDs,
+                         onOpenReview: { tab = .review })
+            }
+            .tabItem {
+                Label("Beranda", systemImage: "house.fill")
+            }
+            .tag(AppTab.home)
+
+            NavigationStack {
+                DayListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
+            }
+            .tabItem {
+                Label("Hari", systemImage: "calendar")
+            }
+            .tag(AppTab.days)
+
+            NavigationStack {
+                SimilarListContent(service: service, settings: settings, selectedIDs: $selectedIDs)
+            }
+            .tabItem {
+                Label("Mirip", systemImage: "square.on.square")
+            }
+            .tag(AppTab.similar)
+
+            NavigationStack {
+                ReviewView(service: service,
+                           selectedIDs: $selectedIDs,
+                           settings: settings,
+                           onDelete: performDelete,
+                           onBrowseDays: { tab = .days })
+            }
+            .tabItem {
+                Label("Terpilih", systemImage: "checkmark.circle.fill")
+                    .badge(selectedIDs.count)
+            }
+            .tag(AppTab.review)
+        }
+    }
+
+    private func performDelete() async -> Bool {
+        let success = await service.delete(ids: selectedIDs)
+        if success {
+            selectedIDs.removeAll()
+            await service.loadAll()
+        }
+        return success
+    }
+}
+
+/// Layar izin buat first timer. Jelaskan urutan kerjanya sebelum tombol sistem muncul.
+private struct PermissionWelcomeView: View {
+    @ObservedObject var service: PhotoService
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 20) {
+                    VStack(spacing: 12) {
+                        Image(systemName: "photo.on.rectangle.angled")
+                            .font(.system(size: 54))
+                            .foregroundStyle(.tint)
+                        Text("Bersihin Foto")
+                            .font(.largeTitle.bold())
+                        Text("Lihat foto mana yang paling banyak makan storage, per hari, langsung di iPhone kamu.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                            .multilineTextAlignment(.center)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 24)
+
+                    VStack(alignment: .leading, spacing: 14) {
+                        welcomeStep(number: "1", title: "Izinkan akses semua foto", detail: "Dibutuhkan supaya ukuran tiap foto dan video bisa dihitung. Tanpa full access hitungannya tidak lengkap.")
+                        welcomeStep(number: "2", title: "Lihat hari paling boros", detail: "Library dikelompokkan per hari dan diurutkan dari GB terbesar.")
+                        welcomeStep(number: "3", title: "Pilih, cek, lalu hapus", detail: "Kamu yang mengetuk fotonya sendiri. Ada layar cek terakhir sebelum hapus, dan iOS selalu minta konfirmasi lagi.")
+                    }
+                    .padding(20)
+                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+
+                    Label("Tidak ada foto yang dikirim ke mana pun. Semua hitungan terjadi di dalam iPhone kamu.", systemImage: "lock.shield.fill")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .padding(16)
+                        .background(Color.green.opacity(0.10), in: RoundedRectangle(cornerRadius: 16))
+
+                    if service.authState == .denied {
+                        Text("Akses foto sebelumnya ditolak. Aktifkan lagi di Pengaturan iPhone untuk app ini, lalu kembali ke sini.")
+                            .font(.subheadline)
+                            .foregroundStyle(.secondary)
+                        Button("Buka Pengaturan") {
+                            if let url = URL(string: UIApplication.openSettingsURLString) {
+                                UIApplication.shared.open(url)
+                            }
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .frame(maxWidth: .infinity)
+                    } else {
+                        Button("Izinkan Akses Foto") {
+                            service.requestAccessAndLoad()
+                        }
+                        .buttonStyle(.borderedProminent)
+                        .controlSize(.large)
+                        .frame(maxWidth: .infinity)
+                    }
+
+                    if service.isLoading {
+                        HStack(spacing: 10) {
+                            ProgressView()
+                            Text("Membaca library...")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                }
+                .padding(20)
+            }
+            .background(Color(.systemGroupedBackground))
+            .navigationTitle("Mulai")
+            .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+
+    private func welcomeStep(number: String, title: String, detail: String) -> some View {
+        HStack(alignment: .top, spacing: 12) {
+            Text(number)
+                .font(.headline)
+                .foregroundStyle(.white)
+                .frame(width: 28, height: 28)
+                .background(Color.accentColor, in: Circle())
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.headline)
+                Text(detail)
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+    }
+}

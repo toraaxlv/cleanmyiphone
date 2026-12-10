@@ -1,0 +1,53 @@
+name: PhotoCleaner
+options:
+  bundleIdPrefix: com.cleanmyiphone
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  PhotoCleaner:
+    type: application
+    platform: iOS
+    sources:
+      - App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cleanmyiphone.photocleaner
+        SWIFT_VERSION: "5.9"
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_NSPhotoLibraryUsageDescription: "CleanMyiPhone reads photo dates and sizes on this iPhone to group photos by day and help you free space. Nothing leaves your iPhone."
+  PhotoCleanerUnitTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - UnitTests
+    dependencies:
+      - target: PhotoCleaner
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cleanmyiphone.photocleaner.unittests
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+  PhotoCleanerUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - UITests
+    dependencies:
+      - target: PhotoCleaner
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.cleanmyiphone.photocleaner.uitests
+        SWIFT_VERSION: "5.9"
+        GENERATE_INFOPLIST_FILE: YES
+schemes:
+  PhotoCleaner:
+    build:
+      targets:
+        PhotoCleaner: all
+        PhotoCleanerUnitTests: [test]
+        PhotoCleanerUITests: [test]
+    test:
+      targets:
+        - PhotoCleanerUnitTests
+        - PhotoCleanerUITests
