@@ -16,17 +16,13 @@ So this app answers that question first. It totals the whole library by type and
 
 ## Screenshots
 
-| Home | Triage | Day detail |
-| --- | --- | --- |
-| ![Home](Screenshots/01-home.png) | ![Triage](Screenshots/05-triage.png) | ![Day detail](Screenshots/03-day-detail.png) |
+| Home | Triage | Day detail | Long-press preview |
+| --- | --- | --- | --- |
+| <img src="Screenshots/01-home.png" width="190" alt="Home"> | <img src="Screenshots/05-triage.png" width="190" alt="Triage"> | <img src="Screenshots/03-day-detail.png" width="190" alt="Day detail"> | <img src="Screenshots/07-long-press-preview.png" width="190" alt="Long-press preview"> |
 
-| Long-press preview | Per-day explorer | Review |
-| --- | --- | --- |
-| ![Long-press preview](Screenshots/07-long-press-preview.png) | ![Per-day explorer](Screenshots/02-days.png) | ![Review](Screenshots/04-review.png) |
-
-| Similar | | |
-| --- | --- | --- |
-| ![Similar](Screenshots/06-similar.png) | | |
+| Per-day explorer | Review | Similar | |
+| --- | --- | --- | --- |
+| <img src="Screenshots/02-days.png" width="190" alt="Per-day explorer"> | <img src="Screenshots/04-review.png" width="190" alt="Review"> | <img src="Screenshots/06-similar.png" width="190" alt="Similar"> | |
 
 Screenshots were captured in the iOS Simulator from the screenshot UI test in this repo.
 
