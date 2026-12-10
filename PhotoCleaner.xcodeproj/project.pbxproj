@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		0220C751DB546ADBBA151141 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 5BE2FD2DA3B3C62126B22E7A /* Localizable.xcstrings */; };
 		1446C7879C0B99E6AEF79DA7 /* PhotoService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2458452975AA5B1924FF362B /* PhotoService.swift */; };
 		1DC6B3FD38FA0446BB743D2C /* SimilarViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9A8672D00BBB359959E61D3 /* SimilarViews.swift */; };
 		217FDCF9AE3A0C0DFA6C8C59 /* PhotoDayGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = FBC9C8560449ABA1EB0B9F40 /* PhotoDayGroup.swift */; };
@@ -42,10 +43,11 @@
 		14204E181C6B6BC8168F0EE4 /* PhotoCleanerUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhotoCleanerUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		2458452975AA5B1924FF362B /* PhotoService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoService.swift; sourceTree = "<group>"; };
 		264365036086F3B0FDFABE57 /* PhotoCleanerUnitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCleanerUnitTests.swift; sourceTree = "<group>"; };
-		492F1B172D6392170B3BD6FF /* PhotoCleaner.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PhotoCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		492F1B172D6392170B3BD6FF /* PhotoCleaner.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = PhotoCleaner.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		57C420FDBC11590D8C633E98 /* PhotoCleanerUnitTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = PhotoCleanerUnitTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		5A69EE5E975EAF619B7258C0 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
 		5B90DC5A68461011AD5BF64E /* ReviewView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReviewView.swift; sourceTree = "<group>"; };
+		5BE2FD2DA3B3C62126B22E7A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
 		6429541B9DE976A7C0E76872 /* ItemRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ItemRow.swift; sourceTree = "<group>"; };
 		E9A6879D0E8EEDA0C80117A5 /* PhotoCleanerApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhotoCleanerApp.swift; sourceTree = "<group>"; };
 		E9A8672D00BBB359959E61D3 /* SimilarViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SimilarViews.swift; sourceTree = "<group>"; };
@@ -84,6 +86,7 @@
 				EF660209D859B8FB062B7272 /* DayViews.swift */,
 				5A69EE5E975EAF619B7258C0 /* HomeView.swift */,
 				6429541B9DE976A7C0E76872 /* ItemRow.swift */,
+				5BE2FD2DA3B3C62126B22E7A /* Localizable.xcstrings */,
 				E9A6879D0E8EEDA0C80117A5 /* PhotoCleanerApp.swift */,
 				FBC9C8560449ABA1EB0B9F40 /* PhotoDayGroup.swift */,
 				2458452975AA5B1924FF362B /* PhotoService.swift */,
@@ -118,6 +121,7 @@
 			buildConfigurationList = A9541318FE0C509F393D91E2 /* Build configuration list for PBXNativeTarget "PhotoCleaner" */;
 			buildPhases = (
 				EA6B22D7EBDCBECF5DCC0B2B /* Sources */,
+				C21600E35081892B61446F52 /* Resources */,
 			);
 			buildRules = (
 			);
@@ -181,11 +185,12 @@
 				};
 			};
 			buildConfigurationList = 34A43265EEDF1282B8A97AA0 /* Build configuration list for PBXProject "PhotoCleaner" */;
-			developmentRegion = en;
+			developmentRegion = id;
 			hasScannedForEncodings = 0;
 			knownRegions = (
 				Base,
 				en,
+				id,
 			);
 			mainGroup = 20A795E43D65B8A8C2CD5EEF;
 			minimizedProjectReferenceProxies = 1;
@@ -200,6 +205,17 @@
 			);
 		};
 /* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C21600E35081892B61446F52 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0220C751DB546ADBBA151141 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
 		64FC49F166C828CC9489133D /* Sources */ = {

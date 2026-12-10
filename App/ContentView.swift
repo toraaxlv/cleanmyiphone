@@ -12,9 +12,18 @@ private enum AppTab: Hashable {
 /// mirip, dan terpilih yang terpisah jelas. Jelajah per hari adalah ekstensi dari Beranda.
 struct ContentView: View {
     @StateObject private var service = PhotoService()
+    @AppStorage("appLanguage") private var appLanguage: String = ""
     @State private var settings = ProtectionSettings()
     @State private var selectedIDs: Set<String> = []
     @State private var tab: AppTab = .home
+
+    init() {
+        let rawObject = UserDefaults.standard.object(forKey: "testProtectRecentDays")
+        let seededDays = (rawObject as? NSNumber)?.intValue ?? (rawObject as? String).flatMap(Int.init)
+        if let seededDays {
+            _settings = State(initialValue: ProtectionSettings(protectRecentDays: seededDays))
+        }
+    }
 
     var body: some View {
         Group {
@@ -24,6 +33,7 @@ struct ContentView: View {
                 PermissionWelcomeView(service: service)
             }
         }
+        .environment(\.locale, appLanguage.isEmpty ? .autoupdatingCurrent : Locale(identifier: appLanguage))
         .onChange(of: service.items) { _, newItems in
             let validIDs = Set(newItems.map(\.id))
             selectedIDs.formIntersection(validIDs)
@@ -159,7 +169,7 @@ private struct PermissionWelcomeView: View {
         }
     }
 
-    private func welcomeStep(number: String, title: String, detail: String) -> some View {
+    private func welcomeStep(number: String, title: LocalizedStringKey, detail: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 12) {
             Text(number)
                 .font(.headline)

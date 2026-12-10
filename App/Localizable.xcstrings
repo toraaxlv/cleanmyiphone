@@ -1,0 +1,2276 @@
+{
+  "sourceLanguage": "id",
+  "strings": {
+    "%@ ditinjau · %@ tersisa · %@ terpilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ reviewed · %@ remaining · %@ selected"
+          }
+        }
+      }
+    },
+    "%@ foto · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ photos · %@"
+          }
+        }
+      }
+    },
+    "%@ hari terakhir terlindungi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %@ days protected"
+          }
+        }
+      }
+    },
+    "%@ item (%@) akan dihapus dari library. iOS memindahkannya ke Recently Deleted dulu, jadi storage baru benar benar bebas setelah kamu kosongkan Recently Deleted di app Foto. Di sana masih bisa dibatalkan selama 30 hari.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ items (%@) will be deleted from your library. iOS moves them to Recently Deleted first, so storage is only really freed after you empty Recently Deleted in the Photos app. You can still undo there for 30 days."
+          }
+        }
+      }
+    },
+    "%@ item (%@) bisa dipilih dari hari ini dengan aturan aman aktif.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ items (%@) can be selected from this day with your Safe Rules on."
+          }
+        }
+      }
+    },
+    "%@ item terpilih, cek sebelum hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ selected, review before deleting"
+          }
+        }
+      }
+    },
+    "%@ item tersebar di %@ hari. Angka ini menjawab yang makan storage, bukan tebakan dari ringkasan sistem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ items across %@ days. This answers what is actually eating storage, not a guess from the system summary."
+          }
+        }
+      }
+    },
+    "%@ item · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ items · %@ potential"
+          }
+        }
+      }
+    },
+    "%@ item · total %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ items · %@ total"
+          }
+        }
+      }
+    },
+    "%@ kelompok · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ groups · %@ potential"
+          }
+        }
+      }
+    },
+    "%@ screenshot · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ screenshots · %@"
+          }
+        }
+      }
+    },
+    "%@ video (%@) · %@ foto · bisa dibersihkan %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ videos (%@) · %@ photos · %@ cleanable"
+          }
+        }
+      }
+    },
+    "%@ video · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ videos · %@"
+          }
+        }
+      }
+    },
+    "%@ video · %@ foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ videos · %@ photos"
+          }
+        }
+      }
+    },
+    "%@ video · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ videos · %@ potential"
+          }
+        }
+      }
+    },
+    "%@ · hari terboros %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · heaviest day %@"
+          }
+        }
+      }
+    },
+    "%@ × %@ piksel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ × %@ pixels"
+          }
+        }
+      }
+    },
+    "%@ × %@ piksel · %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ × %@ pixels · %@ (%@)"
+          }
+        }
+      }
+    },
+    "%arg ditinjau · %arg tersisa · %arg terpilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg reviewed · %arg remaining · %arg selected"
+          }
+        }
+      }
+    },
+    "%arg foto · %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg photos · %arg"
+          }
+        }
+      }
+    },
+    "%arg hari terakhir terlindungi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %arg days protected"
+          }
+        }
+      }
+    },
+    "%arg item (%arg) akan dihapus dari library. iOS memindahkannya ke Recently Deleted dulu, jadi storage baru benar benar bebas setelah kamu kosongkan Recently Deleted di app Foto. Di sana masih bisa dibatalkan selama 30 hari.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg items (%arg) will be deleted from your library. iOS moves them to Recently Deleted first, so storage is only really freed after you empty Recently Deleted in the Photos app. You can still undo there for 30 days."
+          }
+        }
+      }
+    },
+    "%arg item (%arg) bisa dipilih dari hari ini dengan aturan aman aktif.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg items (%arg) can be selected from this day with your Safe Rules on."
+          }
+        }
+      }
+    },
+    "%arg item terpilih, cek sebelum hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg selected, review before deleting"
+          }
+        }
+      }
+    },
+    "%arg item tersebar di %arg hari. Angka ini menjawab yang makan storage, bukan tebakan dari ringkasan sistem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg items across %arg days. This answers what is actually eating storage, not a guess from the system summary."
+          }
+        }
+      }
+    },
+    "%arg item · potensi %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg items · %arg potential"
+          }
+        }
+      }
+    },
+    "%arg item · total %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg items · %arg total"
+          }
+        }
+      }
+    },
+    "%arg kelompok · potensi %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg groups · %arg potential"
+          }
+        }
+      }
+    },
+    "%arg screenshot · %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg screenshots · %arg"
+          }
+        }
+      }
+    },
+    "%arg video (%arg) · %arg foto · bisa dibersihkan %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg videos (%arg) · %arg photos · %arg cleanable"
+          }
+        }
+      }
+    },
+    "%arg video · %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg videos · %arg"
+          }
+        }
+      }
+    },
+    "%arg video · %arg foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg videos · %arg photos"
+          }
+        }
+      }
+    },
+    "%arg video · potensi %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg videos · %arg potential"
+          }
+        }
+      }
+    },
+    "%arg · hari terboros %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg · heaviest day %arg"
+          }
+        }
+      }
+    },
+    "%arg × %arg piksel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg × %arg pixels"
+          }
+        }
+      }
+    },
+    "%arg × %arg piksel · %arg (%arg)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg × %arg pixels · %arg (%arg)"
+          }
+        }
+      }
+    },
+    "%lld ditinjau · %lld tersisa · %lld terpilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld reviewed · %lld remaining · %lld selected"
+          }
+        }
+      }
+    },
+    "%lld foto · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos · %@"
+          }
+        }
+      }
+    },
+    "%lld foto · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos · %lld"
+          }
+        }
+      }
+    },
+    "%lld hari terakhir terlindungi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last %lld days protected"
+          }
+        }
+      }
+    },
+    "%lld item (%@) akan dihapus dari library. iOS memindahkannya ke Recently Deleted dulu, jadi storage baru benar benar bebas setelah kamu kosongkan Recently Deleted di app Foto. Di sana masih bisa dibatalkan selama 30 hari.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items (%@) will be deleted from your library. iOS moves them to Recently Deleted first, so storage is only really freed after you empty Recently Deleted in the Photos app. You can still undo there for 30 days."
+          }
+        }
+      }
+    },
+    "%lld item (%@) bisa dipilih dari hari ini dengan aturan aman aktif.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items (%@) can be selected from this day with your Safe Rules on."
+          }
+        }
+      }
+    },
+    "%lld item (%lld) akan dihapus dari library. iOS memindahkannya ke Recently Deleted dulu, jadi storage baru benar benar bebas setelah kamu kosongkan Recently Deleted di app Foto. Di sana masih bisa dibatalkan selama 30 hari.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items (%lld) will be deleted from your library. iOS moves them to Recently Deleted first, so storage is only really freed after you empty Recently Deleted in the Photos app. You can still undo there for 30 days."
+          }
+        }
+      }
+    },
+    "%lld item (%lld) bisa dipilih dari hari ini dengan aturan aman aktif.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items (%lld) can be selected from this day with your Safe Rules on."
+          }
+        }
+      }
+    },
+    "%lld item terpilih, cek sebelum hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld selected, review before deleting"
+          }
+        }
+      }
+    },
+    "%lld item tersebar di %lld hari. Angka ini menjawab yang makan storage, bukan tebakan dari ringkasan sistem.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items across %lld days. This answers what is actually eating storage, not a guess from the system summary."
+          }
+        }
+      }
+    },
+    "%lld item · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items · %@ potential"
+          }
+        }
+      }
+    },
+    "%lld item · potensi %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items · %lld potential"
+          }
+        }
+      }
+    },
+    "%lld item · total %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items · %@ total"
+          }
+        }
+      }
+    },
+    "%lld item · total %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld items · %lld total"
+          }
+        }
+      }
+    },
+    "%lld kelompok · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld groups · %@ potential"
+          }
+        }
+      }
+    },
+    "%lld kelompok · potensi %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld groups · %lld potential"
+          }
+        }
+      }
+    },
+    "%lld screenshot · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld screenshots · %@"
+          }
+        }
+      }
+    },
+    "%lld screenshot · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld screenshots · %lld"
+          }
+        }
+      }
+    },
+    "%lld video (%@) · %lld foto · bisa dibersihkan %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos (%@) · %lld photos · %@ cleanable"
+          }
+        }
+      }
+    },
+    "%lld video (%lld) · %lld foto · bisa dibersihkan %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos (%lld) · %lld photos · %lld cleanable"
+          }
+        }
+      }
+    },
+    "%lld video · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos · %@"
+          }
+        }
+      }
+    },
+    "%lld video · %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos · %lld"
+          }
+        }
+      }
+    },
+    "%lld video · %lld foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos · %lld photos"
+          }
+        }
+      }
+    },
+    "%lld video · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos · %@ potential"
+          }
+        }
+      }
+    },
+    "%lld video · potensi %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld videos · %lld potential"
+          }
+        }
+      }
+    },
+    "%lld · hari terboros %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld · heaviest day %lld"
+          }
+        }
+      }
+    },
+    "%lld × %lld piksel": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld pixels"
+          }
+        }
+      }
+    },
+    "%lld × %lld piksel · %@ (%@)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld pixels · %@ (%@)"
+          }
+        }
+      }
+    },
+    "%lld × %lld piksel · %lld (%lld)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld × %lld pixels · %lld (%lld)"
+          }
+        }
+      }
+    },
+    "(estimasi)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(estimated)"
+          }
+        }
+      }
+    },
+    "(ukuran asli)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "(original size)"
+          }
+        }
+      }
+    },
+    "30 hari terakhir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 30 days"
+          }
+        }
+      }
+    },
+    "50 teratas · potensi %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top 50 · %@ potential"
+          }
+        }
+      }
+    },
+    "50 teratas · potensi %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top 50 · %arg potential"
+          }
+        }
+      }
+    },
+    "50 teratas · potensi %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Top 50 · %lld potential"
+          }
+        }
+      }
+    },
+    "7 hari terakhir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 7 days"
+          }
+        }
+      }
+    },
+    "90 hari terakhir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last 90 days"
+          }
+        }
+      }
+    },
+    "Akses foto sebelumnya ditolak. Aktifkan lagi di Pengaturan iPhone untuk app ini, lalu kembali ke sini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo access was previously denied. Turn it back on in iPhone Settings for this app, then come back here."
+          }
+        }
+      }
+    },
+    "Angka Bisa dibersihkan mengikuti Aturan Aman aktif untuk semua jenis file. Bukan asumsi jenis file tertentu yang sudah aman atau sudah dibersihkan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The Cleanable number follows your active Safe Rules for every file type. It does not assume any file type is already safe or already cleaned."
+          }
+        }
+      }
+    },
+    "Aturan Aman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe Rules"
+          }
+        }
+      }
+    },
+    "Aturan Aman aktif": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe Rules on"
+          }
+        }
+      }
+    },
+    "Aturan ini berlaku di semua menu. Item yang terkunci selalu terlihat berikon gembok dan tidak bisa dipilih.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "These rules apply in every tab. Locked items always show a lock icon and cannot be selected."
+          }
+        }
+      }
+    },
+    "Bahasa": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Language"
+          }
+        }
+      }
+    },
+    "Batal": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel"
+          }
+        }
+      }
+    },
+    "Bawaan app adalah Lindungi Favorit aktif, jenis Semua, dan 30 hari terakhir terkunci.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Defaults are Protect Favorites on, type All, and last 30 days locked."
+          }
+        }
+      }
+    },
+    "Belum ada foto terbaca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos read yet"
+          }
+        }
+      }
+    },
+    "Belum ada hari terbaca": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No days read yet"
+          }
+        }
+      }
+    },
+    "Belum ada yang dipilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nothing selected yet"
+          }
+        }
+      }
+    },
+    "Beranda": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Home"
+          }
+        }
+      }
+    },
+    "Bersihin Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo Cleaner"
+          }
+        }
+      }
+    },
+    "Bisa dibersihkan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cleanable"
+          }
+        }
+      }
+    },
+    "Buka Pengaturan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Settings"
+          }
+        }
+      }
+    },
+    "Burst mirip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar bursts"
+          }
+        }
+      }
+    },
+    "Cek sebelum hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review before deleting"
+          }
+        }
+      }
+    },
+    "Cek semua pilihan di tab Terpilih, baru tekan Hapus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Check every pick in the Selected tab, then press Delete."
+          }
+        }
+      }
+    },
+    "Deteksi ini membaca waktu pemotretan, dimensi, dan ukuran file langsung di iPhone kamu. Hasilnya selalu perkiraan, jadi preview besar tetap alat utama buat memutuskan. Album Duplicates bawaan iOS tetap rujukan terutama buat duplikat persis.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Detection reads capture time, dimensions, and file size right on your iPhone. Results are always estimates, so the big preview stays your main decision tool. Apple's Duplicates album remains the reference for exact duplicates."
+          }
+        }
+      }
+    },
+    "Dibutuhkan supaya ukuran tiap foto dan video bisa dihitung. Tanpa full access hitungannya tidak lengkap.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Needed so every photo and video size can be measured. Without full access the numbers will be incomplete."
+          }
+        }
+      }
+    },
+    "Duplikat dan burst mirip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar duplicates and bursts"
+          }
+        }
+      }
+    },
+    "Duplikat mirip, screenshot, video terbesar, dan item terbesar sudah dikelompokkan dengan potensi hematnya di Beranda.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar duplicates, screenshots, largest videos, and largest items are grouped on Home with their potential savings."
+          }
+        }
+      }
+    },
+    "English": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "Favorit terlindungi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Favorites protected"
+          }
+        }
+      }
+    },
+    "Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos"
+          }
+        }
+      }
+    },
+    "Foto %@, video %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ photos, %@ videos"
+          }
+        }
+      }
+    },
+    "Foto %arg, video %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%arg photos, %arg videos"
+          }
+        }
+      }
+    },
+    "Foto %lld, video %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld photos, %lld videos"
+          }
+        }
+      }
+    },
+    "Foto atau video yang kamu tandai Favorit tidak akan pernah ikut terpilih.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photos or videos you mark as Favorite will never be selected."
+          }
+        }
+      }
+    },
+    "Foto penting": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Important photos"
+          }
+        }
+      }
+    },
+    "Geser kiri buat tandai hapus, geser kanan buat lewati. Tahan lama buat preview besar yang bisa digeser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Swipe left to mark for deletion, swipe right to skip. Long-press for a big preview you can swipe through."
+          }
+        }
+      }
+    },
+    "Hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete"
+          }
+        }
+      }
+    },
+    "Hapus %@ item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %@ items"
+          }
+        }
+      }
+    },
+    "Hapus %arg item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %arg items"
+          }
+        }
+      }
+    },
+    "Hapus %lld item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete %lld items"
+          }
+        }
+      }
+    },
+    "Hapus item terpilih?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete selected items?"
+          }
+        }
+      }
+    },
+    "Hari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Days"
+          }
+        }
+      }
+    },
+    "Indonesia": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indonesia"
+          }
+        }
+      }
+    },
+    "Isi Hari Ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's Contents"
+          }
+        }
+      }
+    },
+    "Isi hari ini, terbaru dulu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's contents, newest first"
+          }
+        }
+      }
+    },
+    "Isi hari ini, terbesar dulu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's contents, largest first"
+          }
+        }
+      }
+    },
+    "Isi hari ini, terkecil dulu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's contents, smallest first"
+          }
+        }
+      }
+    },
+    "Isi hari ini, terlama dulu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Today's contents, oldest first"
+          }
+        }
+      }
+    },
+    "Item Terbesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest Items"
+          }
+        }
+      }
+    },
+    "Item dalam rentang ini dikunci. Ini jaring pengaman biar foto momen terbaru tidak ikut terhapus tidak sengaja.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Items in this range are locked. This safety net keeps your newest moments from being deleted by accident."
+          }
+        }
+      }
+    },
+    "Item terbesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest items"
+          }
+        }
+      }
+    },
+    "Item terpilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected items"
+          }
+        }
+      }
+    },
+    "Item tinjauan, geser kiri buat tandai hapus, geser kanan buat lewati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review item, swipe left to mark for deletion, swipe right to skip"
+          }
+        }
+      }
+    },
+    "Item yang dihapus masuk Recently Deleted dulu. Storage baru benar benar kembali setelah kamu kosongkan Recently Deleted di app Foto.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleted items go to Recently Deleted first. Storage only really comes back after you empty Recently Deleted in the Photos app."
+          }
+        }
+      }
+    },
+    "Izin foto aktif, jadi semua hitungan terjadi langsung di iPhone kamu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Photo access is on, so every calculation happens right on your iPhone."
+          }
+        }
+      }
+    },
+    "Izinkan Akses Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow Photo Access"
+          }
+        }
+      }
+    },
+    "Izinkan akses semua foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Allow access to all photos"
+          }
+        }
+      }
+    },
+    "Jelajahi per hari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Browse by day"
+          }
+        }
+      }
+    },
+    "Jenis item": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Item type"
+          }
+        }
+      }
+    },
+    "Jenis item yang bisa dipilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selectable item types"
+          }
+        }
+      }
+    },
+    "Jenis: Foto": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type: Photos"
+          }
+        }
+      }
+    },
+    "Jenis: Screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type: Screenshots"
+          }
+        }
+      }
+    },
+    "Jenis: Semua": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type: All"
+          }
+        }
+      }
+    },
+    "Jenis: Video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Type: Videos"
+          }
+        }
+      }
+    },
+    "Kamu tetap bisa memilih bebas per item. Tombol di bawah hanya menyiapkan pilihan, belum menghapus apa pun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "You can still pick freely per item. The button below only prepares your selection, it does not delete anything yet."
+          }
+        }
+      }
+    },
+    "Kembalikan ke aturan bawaan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Restore defaults"
+          }
+        }
+      }
+    },
+    "Kemungkinan duplikat": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Likely duplicates"
+          }
+        }
+      }
+    },
+    "Keputusan foto demi foto, geser atau pakai tombol di bawah": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Decide photo by photo, swipe or use the buttons below"
+          }
+        }
+      }
+    },
+    "Ketuk buat pilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to select"
+          }
+        }
+      }
+    },
+    "Ketuk buat pilih. Tahan lama buat preview besar yang bisa digeser.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap to select. Long-press for a big preview you can swipe through."
+          }
+        }
+      }
+    },
+    "Ketuk foto buat pilih atau batalkan. Tahan lama buat preview besar dan putar video. Item bergembok tidak ikut aturan aman dan tidak bisa dipilih.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap a photo to select or deselect it. Long-press for a big preview and to play videos. Locked items follow Safe Rules and cannot be selected."
+          }
+        }
+      }
+    },
+    "Ketuk item buat membatalkannya. Tidak ada yang terhapus sampai kamu tekan Hapus dan setuju di dialog sistem iOS.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tap an item to undo it. Nothing is deleted until you press Delete and agree in the iOS system dialog."
+          }
+        }
+      }
+    },
+    "Lewati": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Skip"
+          }
+        }
+      }
+    },
+    "Library kamu sekarang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your library now"
+          }
+        }
+      }
+    },
+    "Lihat hari paling boros": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See your heaviest day"
+          }
+        }
+      }
+    },
+    "Lihat kategori mana yang paling banyak makan storage, langsung di iPhone kamu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "See which category eats the most storage, right on your iPhone."
+          }
+        }
+      }
+    },
+    "Lindungi Favorit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protect Favorites"
+          }
+        }
+      }
+    },
+    "Lindungi item terbaru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Protect recent items"
+          }
+        }
+      }
+    },
+    "Membaca library dan menghitung ukuran tiap item...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading your library and measuring every item..."
+          }
+        }
+      }
+    },
+    "Membaca library...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reading library..."
+          }
+        }
+      }
+    },
+    "Memuat preview...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Loading preview..."
+          }
+        }
+      }
+    },
+    "Menampilkan 50 item terbesar. Ketuk baris buat pilih atau batalkan.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the 50 largest items. Tap a row to select or deselect it."
+          }
+        }
+      }
+    },
+    "Menampilkan 50 video terbesar. Ketuk baris buat pilih atau batalkan, tahan lama buat preview dan putar video.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Showing the 50 largest videos. Tap a row to select or deselect it. Long-press to preview and play videos."
+          }
+        }
+      }
+    },
+    "Mengerti, mulai jelajah": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got it, start browsing"
+          }
+        }
+      }
+    },
+    "Menghapus...": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deleting..."
+          }
+        }
+      }
+    },
+    "Mirip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Similar"
+          }
+        }
+      }
+    },
+    "Muat ulang": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reload"
+          }
+        }
+      }
+    },
+    "Mulai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start"
+          }
+        }
+      }
+    },
+    "Mulai bersih bersih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start cleaning"
+          }
+        }
+      }
+    },
+    "Mulai dari kategori di Beranda, duplikat mirip yang paling sering bisa langsung dihemat.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from the categories on Home. Similar duplicates are usually the fastest win."
+          }
+        }
+      }
+    },
+    "Mulai dari sini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start here"
+          }
+        }
+      }
+    },
+    "Mulai dari tab Hari, ketuk hari paling boros, lalu ketuk foto yang mau dibersihkan. Semua pilihanmu berkumpul di sini buat dicek sebelum hapus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Start from the per-day explorer on Home, open your heaviest day, then tap the photos you want to clean. All your picks gather here for a final check before deleting."
+          }
+        }
+      }
+    },
+    "Paling banyak isi": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Most items"
+          }
+        }
+      }
+    },
+    "Paling boros": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heaviest"
+          }
+        }
+      }
+    },
+    "Paling boros menaruh hari dengan total GB terbesar di paling atas. Ketuk satu hari buat lihat isinya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heaviest puts the day with the largest total GB at the top. Tap a day to see its contents."
+          }
+        }
+      }
+    },
+    "Perkiraan ruang kembali": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Estimated space recovered"
+          }
+        }
+      }
+    },
+    "Pilih Video buat fokus hanya pada video, Screenshot buat jalur bersih bersih paling aman, atau Semua buat lihat semuanya.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick Videos to focus only on videos, Screenshot for the safest bulk cleanup path, or All to see everything."
+          }
+        }
+      }
+    },
+    "Pilih foto ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select this photo"
+          }
+        }
+      }
+    },
+    "Pilih kategori paling boros": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pick your heaviest category"
+          }
+        }
+      }
+    },
+    "Pilih semua screenshot yang aman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select all safe screenshots"
+          }
+        }
+      }
+    },
+    "Pilih semua yang aman di hari ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select all safe items today"
+          }
+        }
+      }
+    },
+    "Pilih video ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Select this video"
+          }
+        }
+      }
+    },
+    "Preview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Preview"
+          }
+        }
+      }
+    },
+    "Rentang waktu aman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Safe time range"
+          }
+        }
+      }
+    },
+    "Screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots"
+          }
+        }
+      }
+    },
+    "Screenshot biasanya bukti transfer, chat, resep, dan hal sekali pakai lain. Tetap cek preview besar sebelum hapus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Screenshots are usually payment proofs, chats, recipes, and other one-time things. Still check the big preview before deleting."
+          }
+        }
+      }
+    },
+    "Semua": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All"
+          }
+        }
+      }
+    },
+    "Semua item di kelompok ini": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All items in this group"
+          }
+        }
+      }
+    },
+    "Semua screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All screenshots"
+          }
+        }
+      }
+    },
+    "Semua sudah ditinjau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Everything reviewed"
+          }
+        }
+      }
+    },
+    "Semua umur boleh dipilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "All ages selectable"
+          }
+        }
+      }
+    },
+    "Sesudah menghapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After deleting"
+          }
+        }
+      }
+    },
+    "Siap dihapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ready to delete"
+          }
+        }
+      }
+    },
+    "Siapkan pilihan, simpan %@ terbaik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare selection, keep the best %@"
+          }
+        }
+      }
+    },
+    "Siapkan pilihan, simpan %arg terbaik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare selection, keep the best %arg"
+          }
+        }
+      }
+    },
+    "Siapkan pilihan, simpan %lld terbaik": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare selection, keep the best %lld"
+          }
+        }
+      }
+    },
+    "Simpan %@ terbaik, sisanya %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the best %@, the rest %@"
+          }
+        }
+      }
+    },
+    "Simpan %arg terbaik, sisanya %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the best %arg, the rest %arg"
+          }
+        }
+      }
+    },
+    "Simpan %lld terbaik, sisanya %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the best %lld, the rest %@"
+          }
+        }
+      }
+    },
+    "Simpan %lld terbaik, sisanya %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Keep the best %lld, the rest %lld"
+          }
+        }
+      }
+    },
+    "Sistem": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "System"
+          }
+        }
+      }
+    },
+    "Tahan lama buat preview besar dan geser buat membandingkan. Ketuk buat pilih.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-press for a big preview and swipe to compare. Tap to select."
+          }
+        }
+      }
+    },
+    "Tahan lama buat preview besar. Tinjau satu per satu dari tab Tinjau, atau ketuk baris buat menandai di kategori mana pun.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Long-press for a big preview. Review one by one from the Review tab, or tap any row to mark it in any category."
+          }
+        }
+      }
+    },
+    "Tandai hapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mark for deletion"
+          }
+        }
+      }
+    },
+    "Terbaru": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest"
+          }
+        }
+      }
+    },
+    "Terbaru dan Terlama mengurutkan dari waktu pemotretan, paling enak buat melihat puluhan foto spam dalam satu momen berurutan lalu menyisakan satu keeper. Terbesar dan Terkecil mengurutkan dari ukuran file.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Newest and Oldest sort by capture time, best for scanning dozens of spam shots from one moment in order and keeping one keeper. Largest and Smallest sort by file size."
+          }
+        }
+      }
+    },
+    "Terbesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest"
+          }
+        }
+      }
+    },
+    "Terkecil": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Smallest"
+          }
+        }
+      }
+    },
+    "Terkunci oleh Aturan Aman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked by Safe Rules"
+          }
+        }
+      }
+    },
+    "Terkunci oleh aturan aman": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locked by Safe Rules"
+          }
+        }
+      }
+    },
+    "Terlama": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Oldest"
+          }
+        }
+      }
+    },
+    "Terpilih": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected"
+          }
+        }
+      }
+    },
+    "Terpilih buat dihapus": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected for deletion"
+          }
+        }
+      }
+    },
+    "Terpilih, ketuk buat batalkan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Selected, tap to undo"
+          }
+        }
+      }
+    },
+    "Tidak ada": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "None"
+          }
+        }
+      }
+    },
+    "Tidak ada foto yang dikirim ke mana pun. Semua hitungan terjadi di dalam iPhone kamu.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No photos are sent anywhere. All calculations happen inside your iPhone."
+          }
+        }
+      }
+    },
+    "Tidak ada item tersisa di urutan ini. Buka tab Terpilih buat cek semua yang sudah ditandai sebelum hapus.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No items left in this order. Open the Selected tab to check everything you marked before deleting."
+          }
+        }
+      }
+    },
+    "Tidak ada kelompok mirip": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No similar groups"
+          }
+        }
+      }
+    },
+    "Tidak ada screenshot terbaca di library ini.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No screenshots found in this library."
+          }
+        }
+      }
+    },
+    "Tinjau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review"
+          }
+        }
+      }
+    },
+    "Tinjau lalu tandai": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review, then mark"
+          }
+        }
+      }
+    },
+    "Tinjau satu per satu": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review one by one"
+          }
+        }
+      }
+    },
+    "Tutup": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Close"
+          }
+        }
+      }
+    },
+    "Urungkan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo"
+          }
+        }
+      }
+    },
+    "Urungkan tinjauan terakhir": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Undo last review"
+          }
+        }
+      }
+    },
+    "Urutan tampil adalah kandidat simpan terbaik duluan. Favorit selalu di depan, lalu resolusi terbesar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Display order is best-keep candidates first. Favorites always come first, then highest resolution."
+          }
+        }
+      }
+    },
+    "Urutan tinjau": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Review order"
+          }
+        }
+      }
+    },
+    "Urutkan": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort"
+          }
+        }
+      }
+    },
+    "Urutkan hari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort days"
+          }
+        }
+      }
+    },
+    "Urutkan isi hari": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sort day contents"
+          }
+        }
+      }
+    },
+    "Video": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Videos"
+          }
+        }
+      }
+    },
+    "Video Terbesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest Videos"
+          }
+        }
+      }
+    },
+    "Video terbesar": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Largest videos"
+          }
+        }
+      }
+    },
+    "· %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %@"
+          }
+        }
+      }
+    },
+    "· %arg": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %arg"
+          }
+        }
+      }
+    },
+    "· %lld": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· %lld"
+          }
+        }
+      }
+    },
+    "· Favorit": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Favorite"
+          }
+        }
+      }
+    },
+    "· Live Photo": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Live Photo"
+          }
+        }
+      }
+    },
+    "· Screenshot": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "· Screenshot"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

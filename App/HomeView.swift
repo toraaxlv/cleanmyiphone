@@ -3,6 +3,7 @@ import SwiftUI
 /// Beranda buat first timer. Satu layar jawab tiga hal, storage habis ke mana, langkah berikutnya apa, dan aturan aman aktif apa.
 struct HomeView: View {
     @ObservedObject var service: PhotoService
+    @AppStorage("appLanguage") private var appLanguage: String = ""
     @Binding var settings: ProtectionSettings
     @Binding var selectedIDs: Set<String>
     let onOpenReview: () -> Void
@@ -136,7 +137,7 @@ struct HomeView: View {
         }
     }
 
-    private func stepRow(number: String, text: String) -> some View {
+    private func stepRow(number: String, text: LocalizedStringKey) -> some View {
         HStack(alignment: .top, spacing: 10) {
             Text(number)
                 .font(.caption.bold())
@@ -285,12 +286,12 @@ struct HomeView: View {
                 actionCard(icon: "calendar",
                            tint: .blue,
                            title: "Jelajahi per hari",
-                           subtitle: biggestDay.map { "\($0.dayStart.formatted(date: .abbreviated, time: .omitted)) · hari terboros \(DaySorter.formatGB($0.totalBytes))" } ?? "Belum ada hari terbaca")
+                           subtitle: biggestDay.map { LocalizedStringKey("\($0.dayStart.formatted(date: .abbreviated, time: .omitted)) · hari terboros \(DaySorter.formatGB($0.totalBytes))") } ?? "Belum ada hari terbaca")
             }
         }
     }
 
-    private func actionCard(icon: String, tint: Color, title: String, subtitle: String) -> some View {
+    private func actionCard(icon: String, tint: Color, title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         HStack(spacing: 14) {
             Image(systemName: icon)
                 .font(.title3)
@@ -332,7 +333,7 @@ struct HomeView: View {
                     Text("Aturan Aman aktif")
                         .font(.headline)
                         .foregroundStyle(.primary)
-                    Text(settings.summaryText)
+                    Text(settings.summaryText(locale: appLanguage.isEmpty ? .autoupdatingCurrent : Locale(identifier: appLanguage)))
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

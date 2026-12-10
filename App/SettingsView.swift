@@ -3,6 +3,7 @@ import SwiftUI
 /// Pengaturan aman dalam satu layar khusus, bukan numpuk di halaman utama.
 struct SettingsView: View {
     @Binding var settings: ProtectionSettings
+    @AppStorage("appLanguage") private var appLanguage: String = ""
 
     var body: some View {
         List {
@@ -18,7 +19,7 @@ struct SettingsView: View {
             Section {
                 Picker("Jenis item", selection: $settings.mediaFilter) {
                     ForEach(MediaFilter.allCases) { filter in
-                        Text(filter.rawValue).tag(filter)
+                        Text(LocalizedStringKey(filter.rawValue)).tag(filter)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -44,6 +45,17 @@ struct SettingsView: View {
             }
 
             Section {
+                Picker("Bahasa", selection: $appLanguage) {
+                    Text("Sistem").tag("")
+                    Text("Indonesia").tag("id")
+                    Text("English").tag("en")
+                }
+                .pickerStyle(.segmented)
+            } header: {
+                Text("Bahasa")
+            }
+
+            Section {
                 Button("Kembalikan ke aturan bawaan") {
                     settings = ProtectionSettings()
                 }
@@ -61,13 +73,28 @@ struct SettingsView: View {
 
 extension ProtectionSettings {
     var summaryText: String {
+        summaryText(locale: .current)
+    }
+
+    func summaryText(locale: Locale) -> String {
         var parts: [String] = []
-        if protectFavorites { parts.append("Favorit terlindungi") }
-        parts.append("Jenis: \(mediaFilter.rawValue)")
+        if protectFavorites {
+            parts.append(String(localized: "Favorit terlindungi", locale: locale))
+        }
+        switch mediaFilter {
+        case .all:
+            parts.append(String(localized: "Jenis: Semua", locale: locale))
+        case .videos:
+            parts.append(String(localized: "Jenis: Video", locale: locale))
+        case .photos:
+            parts.append(String(localized: "Jenis: Foto", locale: locale))
+        case .screenshots:
+            parts.append(String(localized: "Jenis: Screenshot", locale: locale))
+        }
         if protectRecentDays == 0 {
-            parts.append("Semua umur boleh dipilih")
+            parts.append(String(localized: "Semua umur boleh dipilih", locale: locale))
         } else {
-            parts.append("\(protectRecentDays) hari terakhir terlindungi")
+            parts.append(String(localized: "\(protectRecentDays) hari terakhir terlindungi", locale: locale))
         }
         return parts.joined(separator: " · ")
     }

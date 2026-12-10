@@ -16,27 +16,24 @@ So this app answers that question first. It totals the whole library by type and
 
 ## Screenshots
 
-| Home | Triage |
-| --- | --- |
-| ![Home](Screenshots/01-home.png) | ![Triage](Screenshots/05-triage.png) |
+| Home | Triage | Day detail |
+| --- | --- | --- |
+| ![Home](Screenshots/01-home.png) | ![Triage](Screenshots/05-triage.png) | ![Day detail](Screenshots/03-day-detail.png) |
 
-| Day detail | Long-press preview |
-| --- | --- |
-| ![Day detail](Screenshots/03-day-detail.png) | ![Long-press preview](Screenshots/07-long-press-preview.png) |
+| Long-press preview | Per-day explorer | Review |
+| --- | --- | --- |
+| ![Long-press preview](Screenshots/07-long-press-preview.png) | ![Per-day explorer](Screenshots/02-days.png) | ![Review](Screenshots/04-review.png) |
 
-| Per-day explorer | Review |
-| --- | --- |
-| ![Per-day explorer](Screenshots/02-days.png) | ![Review](Screenshots/04-review.png) |
-
-| Similar |
-| --- |
-| ![Similar](Screenshots/06-similar.png) |
+| Similar | | |
+| --- | --- | --- |
+| ![Similar](Screenshots/06-similar.png) | | |
 
 Screenshots were captured in the iOS Simulator from the screenshot UI test in this repo.
 
 ## Features
 
 - Four clear tabs, Home, one-by-one Review, Similar, and Selected, plus a dedicated Safe Rules screen
+- Indonesian and English interface through a String Catalog, switchable in Safe Rules or following your iPhone language
 - Home starts from saving categories, duplicates and bursts, screenshots, largest items, and largest videos, each with its potential saving under your Safe Rules
 - One-by-one swipe triage with skip, undo, and a long-press preview pager you can swipe through to compare neighboring photos
 - Per-day browsing as an optional explorer from Home, grouping the library by day with sort by heaviest day, newest day, or most items

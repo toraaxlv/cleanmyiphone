@@ -17,7 +17,7 @@ struct DayListContent: View {
             Section {
                 Picker("Urutkan hari", selection: $sortMode) {
                     ForEach(DaySortMode.allCases) { mode in
-                        Text(mode.rawValue).tag(mode)
+                        Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -149,7 +149,7 @@ struct DayDetailView: View {
             Section {
                 Picker("Urutkan isi hari", selection: $sortMode) {
                     ForEach(DayItemSortMode.allCases) { mode in
-                        Text(mode.rawValue).tag(mode)
+                        Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                     }
                 }
                 .pickerStyle(.segmented)

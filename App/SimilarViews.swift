@@ -82,7 +82,7 @@ private struct SimilarRow: View {
                 .frame(width: 36, height: 36)
                 .background(Color.accentColor.opacity(0.12), in: RoundedRectangle(cornerRadius: 10))
             VStack(alignment: .leading, spacing: 4) {
-                Text(group.kind.rawValue)
+                Text(LocalizedStringKey(group.kind.rawValue))
                     .font(.headline)
                 Text("\(group.items.count) item · total \(DaySorter.formatGB(group.totalBytes))")
                     .font(.footnote)
@@ -126,7 +126,7 @@ struct SimilarDetailView: View {
                 }
                 .padding(.vertical, 4)
             } header: {
-                Text(group.kind.rawValue)
+                Text(LocalizedStringKey(group.kind.rawValue))
             }
 
             Section("Semua item di kelompok ini") {
@@ -143,7 +143,7 @@ struct SimilarDetailView: View {
                 }
             }
         }
-        .navigationTitle(group.kind.rawValue)
+        .navigationTitle(LocalizedStringKey(group.kind.rawValue))
         .navigationBarTitleDisplayMode(.inline)
     }
 
@@ -350,7 +350,7 @@ struct TriageContent: View {
             VStack(alignment: .leading, spacing: 16) {
                 Picker("Urutan tinjau", selection: $sortMode) {
                     ForEach(TriageSortMode.allCases) { mode in
-                        Text(mode.rawValue).tag(mode)
+                        Text(LocalizedStringKey(mode.rawValue)).tag(mode)
                     }
                 }
                 .pickerStyle(.segmented)
@@ -455,9 +455,16 @@ struct TriageContent: View {
             Text("\(item.pixelWidth) × \(item.pixelHeight) piksel")
                 .font(.caption)
                 .foregroundStyle(.secondary)
-            Text("\(item.isVideo ? "Video" : "Foto")\(item.isScreenshot ? " · Screenshot" : "")\(item.isLivePhoto ? " · Live Photo" : "")\(item.isFavorite ? " · Favorit" : "") · \(DaySorter.formatMB(item.byteSize)) (\(item.sizeIsExact ? "ukuran asli" : "estimasi"))")
-                .font(.caption)
-                .foregroundStyle(.secondary)
+            HStack(spacing: 4) {
+                Text(item.isVideo ? "Video" : "Foto")
+                if item.isScreenshot { Text("· Screenshot") }
+                if item.isLivePhoto { Text("· Live Photo") }
+                if item.isFavorite { Text("· Favorit") }
+                Text("· \(DaySorter.formatMB(item.byteSize))")
+                Text(item.sizeIsExact ? "(ukuran asli)" : "(estimasi)")
+            }
+            .font(.caption)
+            .foregroundStyle(.secondary)
         }
     }
 

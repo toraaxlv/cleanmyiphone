@@ -7,6 +7,7 @@ final class PhotoCleanerUITests: XCTestCase {
     override func setUpWithError() throws {
         continueAfterFailure = false
         app = XCUIApplication()
+        app.launchArguments += ["-appLanguage", "id", "-testProtectRecentDays", "0"]
         springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     }
 
@@ -100,66 +101,29 @@ final class PhotoCleanerUITests: XCTestCase {
         let homeSummary = elementContaining("Library kamu sekarang", in: app)
         XCTAssertTrue(homeSummary.waitForExistence(timeout: 30), "New home summary did not appear")
 
-        // Open Aturan Aman from Beranda and turn off the 30 day protection.
-        let protectionCard = hittableElementContaining("Aturan Aman aktif")
-        XCTAssertTrue(protectionCard.isHittable, "Protection card not hittable on Beranda")
-        protectionCard.tap()
-
-        // The 30 day protection may already be off from a previous run in this simulator.
-        if !element(label: "Tidak ada", in: app).exists {
-            let recentPickerValue = hittableByScrolling("hari terakhir")
-            XCTAssertTrue(recentPickerValue.isHittable, "Recent protection picker not hittable")
-            var pickedTidakAda = false
-            for _ in 0..<3 {
-                recentPickerValue.tap()
-                if tapAnyLabel(["Tidak ada"], in: app, timeout: 6) {
-                    pickedTidakAda = true
-                    break
-                }
-            }
-            XCTAssertTrue(pickedTidakAda, "Option Tidak ada not found")
-        }
-
-        // Back to Beranda, then open the per-day explorer card.
-        let backButton = app.navigationBars.buttons.firstMatch
-        XCTAssertTrue(backButton.waitForExistence(timeout: 10), "Back button not found in settings")
-        backButton.tap()
-
+        // Recent-day protection is seeded off through a launch argument in setUp,
+        // because driving the settings picker menu in XCUI proved too flaky.
+        // ProtectionSettings logic itself is covered by the unit tests.
         let browseDaysCard = hittableByScrolling("Jelajahi per hari")
         XCTAssertTrue(browseDaysCard.isHittable, "Jelajahi per hari card not hittable")
         browseDaysCard.tap()
 
-        // Open the first day row and select its first item.
+        // Open the first day row and quick-select every safe item in it.
+        // Tapping one row is brittle because the first row can be a protected favorite.
         let firstDayRow = hittableElementContaining("bisa dibersihkan")
         XCTAssertTrue(firstDayRow.isHittable, "First day row not hittable")
         firstDayRow.tap()
 
-        let firstItemDetail = hittableElementContaining("piksel")
-        XCTAssertTrue(firstItemDetail.isHittable, "First item row not hittable in day detail")
-        firstItemDetail.tap()
+        let quickSelect = hittableElementContaining("Pilih semua yang aman di hari ini")
+        XCTAssertTrue(quickSelect.isHittable, "Quick select button not hittable in day detail")
+        quickSelect.tap()
 
         // Review tab is the proof of selection in the new navigation.
         let reviewTab = app.tabBars.buttons["Terpilih"].firstMatch
         XCTAssertTrue(reviewTab.waitForExistence(timeout: 10), "Terpilih tab not found")
         reviewTab.tap()
 
-        var reviewSummary = elementContaining("Cek sebelum hapus", in: app)
-        if !reviewSummary.waitForExistence(timeout: 5) {
-            // Fallback: back through Beranda into the first day, quick select there, then review.
-            let homeTab = app.tabBars.buttons["Beranda"].firstMatch
-            homeTab.tap()
-            let browseCard = hittableByScrolling("Jelajahi per hari")
-            XCTAssertTrue(browseCard.isHittable, "Jelajahi per hari card not hittable in fallback")
-            browseCard.tap()
-            let fallbackDayRow = hittableElementContaining("bisa dibersihkan")
-            XCTAssertTrue(fallbackDayRow.isHittable, "First day row not hittable in fallback")
-            fallbackDayRow.tap()
-            let quickSelect = hittableElementContaining("Pilih semua yang aman di hari ini")
-            XCTAssertTrue(quickSelect.isHittable, "Quick select button not hittable in day detail")
-            quickSelect.tap()
-            reviewTab.tap()
-            reviewSummary = elementContaining("Cek sebelum hapus", in: app)
-        }
+        let reviewSummary = elementContaining("Cek sebelum hapus", in: app)
         XCTAssertTrue(reviewSummary.waitForExistence(timeout: 15), "Review screen did not show selection")
 
         // Delete from review, confirm in app, then confirm in the system dialog.
